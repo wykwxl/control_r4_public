@@ -1,0 +1,17 @@
+joint,bus,motor_id,direction,gear_ratio,joint_zero_rad,motor_zero_rad,joint_min_rad,joint_max_rad,motor_min_rad,motor_max_rad,motor_vmax_rad_s,motor_amax_rad_s2,verified
+front_left_j1,,,,,,,,,,,,,0
+front_left_j2,,,,,,,,,,,,,0
+front_left_j3,,,,,,,,,,,,,0
+front_left_j4,,,,,,,,,,,,,0
+front_right_j1,,,,,,,,,,,,,0
+front_right_j2,,,,,,,,,,,,,0
+front_right_j3,,,,,,,,,,,,,0
+front_right_j4,,,,,,,,,,,,,0
+rear_left_j1,,,,,,,,,,,,,0
+rear_left_j2,,,,,,,,,,,,,0
+rear_left_j3,,,,,,,,,,,,,0
+rear_left_j4,,,,,,,,,,,,,0
+rear_right_j1,,,,,,,,,,,,,0
+rear_right_j2,,,,,,,,,,,,,0
+rear_right_j3,,,,,,,,,,,,,0
+rear_right_j4,,,,,,,,,,,,,0

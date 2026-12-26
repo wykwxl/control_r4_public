@@ -1,0 +1,24 @@
+{
+  "version": "R4_1",
+  "profile": "v0_2_single_leg_relative_ankle_hold",
+  "source_archive": "v0-2_r4.zip",
+  "source_archive_sha256": "8ce8ee67499054a7f0b8b1402169b0afe3f40639854b39fff32b4f02a3270c96",
+  "source_cpp_sha256": "9bbc8338f2da696ee236178b9d4fa4629649ba05c3ac2b98b858ef0bbc5aeeb6",
+  "rate_hz": 100,
+  "rows": 1493,
+  "duration_s": 14.92,
+  "single_leg_swings": 4,
+  "gait_order": [
+    "front_left",
+    "rear_right",
+    "front_right",
+    "rear_left"
+  ],
+  "ankle_behavior": "hold pre-swing relative J4 angle with smooth blend; restore level sole at landing",
+  "contact_source": "planned_phase_not_measured",
+  "tau_feedforward": "zero",
+  "model_sha256": "3f7d77810c166fedb41b00929548ec3be1ea3f4d7218b3c9ed735a91fa57fa3d",
+  "csv_sha256": "2f4556f334cef6b698e06e7be987bd24a88309ee54efd21e9330bb2df56a624e",
+  "existing_hardware_ranges_pass": true,
+  "physical_new_gait_validated": false
+}

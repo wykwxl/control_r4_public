@@ -1,0 +1,116 @@
+{
+  "schema": 1,
+  "import_date": "2026-11-19",
+  "source_archive": "control_v1-1_r4-1.zip",
+  "source_archive_sha256": "82647ac094036e4cc81bf26c35c6ed07be1896bd059562849ca07c3641bbf08e",
+  "source_archive_verified_manifest_files": 44,
+  "implementation": "Independent motor-only staged wrapper around current R5 frozen Planner. Original planner sources are reused without copying or modification. Suction group deployment is deferred.",
+  "source_modules_reviewed": [
+    "native/reference.cpp",
+    "biped/profile.py",
+    "config/biped.json"
+  ],
+  "reused_planner_files": [
+    {
+      "package": "vendor/planner/include/r4_position/trajectory.hpp",
+      "current": "embedded_sim/r5/R5_2-1/upstream/include/r4_position/trajectory.hpp",
+      "package_sha256": "6d237bdde3f84aa900ead45eb3a1e1d29daa9566ec902b79a997a714f80af89e",
+      "current_sha256": "6d237bdde3f84aa900ead45eb3a1e1d29daa9566ec902b79a997a714f80af89e",
+      "byte_identical": true
+    },
+    {
+      "package": "vendor/planner/LICENSE",
+      "current": "embedded_sim/r5/R5_2-1/upstream/LICENSE",
+      "package_sha256": "81ea4388c463c00d6fc4d2dbcdaa0f755fe6ecd5d53e0818da0aee639b88b24c",
+      "current_sha256": "81ea4388c463c00d6fc4d2dbcdaa0f755fe6ecd5d53e0818da0aee639b88b24c",
+      "byte_identical": true
+    },
+    {
+      "package": "vendor/planner/NOTICE",
+      "current": "embedded_sim/r5/R5_2-1/upstream/NOTICE",
+      "package_sha256": "29cbe8d57c857717f2d7a9055c27f526921438d37d1d5b71a1caaeaa122d2b0a",
+      "current_sha256": "29cbe8d57c857717f2d7a9055c27f526921438d37d1d5b71a1caaeaa122d2b0a",
+      "byte_identical": true
+    },
+    {
+      "package": "vendor/planner/src/frozen/angle_v1/config.hpp",
+      "current": "embedded_sim/r5/R5_2-1/upstream/src/frozen/angle_v1/config.hpp",
+      "package_sha256": "762156d34ed2297c3789e6286ee53a3f8e8a82b19428e8eb6562bd955f2b6c02",
+      "current_sha256": "762156d34ed2297c3789e6286ee53a3f8e8a82b19428e8eb6562bd955f2b6c02",
+      "byte_identical": true
+    },
+    {
+      "package": "vendor/planner/src/frozen/angle_v1/quintic.hpp",
+      "current": "embedded_sim/r5/R5_2-1/upstream/src/frozen/angle_v1/quintic.hpp",
+      "package_sha256": "3931ca756febd7dd26f4c2718e352bf8368e0e8b46194b746d917360adebee18",
+      "current_sha256": "3931ca756febd7dd26f4c2718e352bf8368e0e8b46194b746d917360adebee18",
+      "byte_identical": true
+    },
+    {
+      "package": "vendor/planner/src/frozen/angle_v18/plan.hpp",
+      "current": "embedded_sim/r5/R5_2-1/upstream/src/frozen/angle_v18/plan.hpp",
+      "package_sha256": "c7ce54bb1f0e14fdfaee2d02ec8b6871db6a18c8195ee366e6d945b1ba70159d",
+      "current_sha256": "c7ce54bb1f0e14fdfaee2d02ec8b6871db6a18c8195ee366e6d945b1ba70159d",
+      "byte_identical": true
+    },
+    {
+      "package": "vendor/planner/src/frozen/backward_plan.hpp",
+      "current": "embedded_sim/r5/R5_2-1/upstream/src/frozen/backward_plan.hpp",
+      "package_sha256": "36df4f79cf31d7208537436e324ca254fbcfbe2f89723a5a4d92bf6738df34da",
+      "current_sha256": "36df4f79cf31d7208537436e324ca254fbcfbe2f89723a5a4d92bf6738df34da",
+      "byte_identical": true
+    },
+    {
+      "package": "vendor/planner/src/frozen/coordinated_curve.hpp",
+      "current": "embedded_sim/r5/R5_2-1/upstream/src/frozen/coordinated_curve.hpp",
+      "package_sha256": "3685a9397c5531d4bbc8b333b8c63e86cb5432791828fbca4a02287d0b838356",
+      "current_sha256": "3685a9397c5531d4bbc8b333b8c63e86cb5432791828fbca4a02287d0b838356",
+      "byte_identical": true
+    },
+    {
+      "package": "vendor/planner/src/frozen/frozen_tables.hpp",
+      "current": "embedded_sim/r5/R5_2-1/upstream/src/frozen/frozen_tables.hpp",
+      "package_sha256": "198dfe3474f5accf48941b03040f868075662272f552cc4666281861a88da4a4",
+      "current_sha256": "198dfe3474f5accf48941b03040f868075662272f552cc4666281861a88da4a4",
+      "byte_identical": true
+    },
+    {
+      "package": "vendor/planner/src/frozen/r4_admission.hpp",
+      "current": "embedded_sim/r5/R5_2-1/upstream/src/frozen/r4_admission.hpp",
+      "package_sha256": "f2d5806d3a484b9be872b168501e18e2d37c77713d31087a1fb889c2629d1a9b",
+      "current_sha256": "f2d5806d3a484b9be872b168501e18e2d37c77713d31087a1fb889c2629d1a9b",
+      "byte_identical": true
+    },
+    {
+      "package": "vendor/planner/src/frozen/study_plan.hpp",
+      "current": "embedded_sim/r5/R5_2-1/upstream/src/frozen/study_plan.hpp",
+      "package_sha256": "5b0f8a6b7600520d515595c23d407daf94509b75ff4ef0eb46d8b1fefd5cb077",
+      "current_sha256": "5b0f8a6b7600520d515595c23d407daf94509b75ff4ef0eb46d8b1fefd5cb077",
+      "byte_identical": true
+    },
+    {
+      "package": "vendor/planner/src/frozen/v2_design.hpp",
+      "current": "embedded_sim/r5/R5_2-1/upstream/src/frozen/v2_design.hpp",
+      "package_sha256": "08fac11d00370fe0e55c49f7ed04e51ec4faeb9c12d26fed2384c957a61fa6dc",
+      "current_sha256": "08fac11d00370fe0e55c49f7ed04e51ec4faeb9c12d26fed2384c957a61fa6dc",
+      "byte_identical": true
+    },
+    {
+      "package": "vendor/planner/trajectory.cpp",
+      "current": "embedded_sim/r5/R5_2-1/upstream/src/trajectory.cpp",
+      "package_sha256": "d6054557892faa13536afaa9b18db5a575c684ee797389655198a98e6ea3d912",
+      "current_sha256": "d6054557892faa13536afaa9b18db5a575c684ee797389655198a98e6ea3d912",
+      "byte_identical": true
+    }
+  ],
+  "runtime_motor_config": "runtime/R5/hardware.conf",
+  "existing_calibration_parameters_and_transport_preserved": true,
+  "new_default_cycles": 2,
+  "allowed_cycles": [
+    2,
+    4,
+    8
+  ],
+  "hardware_validated": false,
+  "local_project_execution_build_tests_performed": false
+}

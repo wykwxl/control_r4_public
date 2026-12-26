@@ -1,0 +1,6 @@
+{
+  "event": "One R4-1 comparison GUI process raised a GLFW poll_events native access violation after reaching the 5.3s pause.",
+  "physics_validation_affected": false,
+  "traceback": "runtime/r4_1_stderr.log",
+  "recovery": "Reopen right R4-1 window at same 5.3s phase; long GUI stability not certified."
+}

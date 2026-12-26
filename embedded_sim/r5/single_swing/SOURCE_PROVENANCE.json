@@ -1,0 +1,34 @@
+{
+  "integration_date": "2026-12-12",
+  "profile": "r5_single_swing",
+  "source_archive": "control_single_v2(1).zip",
+  "archive_sha256": "76164c2091e9427ff5b834166942d237a96511898d48391ef3973398d4fd5df8",
+  "archive_source_prefix": "control/embedded_sim/r5/R5_1/",
+  "model_sha256": "e11302b42176e7435dc8ac38ef3e0ca4d3bd15c65b4b79d1d9c44b94d43b6321",
+  "copied_files": {
+    "src/hardware_export.hpp": "25e6453b23916c6fa09d2167a7fbe36e0a8e633adac34f0c0ab24239e5d29117",
+    "src/main.cpp": "6354eb2a2a0afa13e4b85a56b03dbf1c8e7d5be15d39f7fc79fbd51d59e2b20a",
+    "src/segmented_planner.hpp": "733d1dab717984304fd8da7291d401e89f546ed8f1458fff1c3cd18a67ceb577",
+    "config/v0_r4.hpp": "3d3389546ac325529e3b61b533c9d09436895fcbf206b38a6800e62e2fc4c214"
+  },
+  "readonly_dependencies": {
+    "../R5_1/upstream/config/v0_r4.hpp": "293e7637521f1d7a223e0930d30411221cf649240f94464e88ac38a255be7373",
+    "../R5_1/upstream/src/main.cpp": "c347bcba0c1a0e7fb24194c45eca3e2d29d005c6f7767229f77c9bc5e79d8a36"
+  },
+  "copied_bytes_preserved": true,
+  "planner_settings": {
+    "single_leg_swings": 4,
+    "lift_joint_guarded_peak_deg": 69.5,
+    "swing_clearance_m": 0.185,
+    "swing_cycle_s": 3.25,
+    "max_reference_speed_deg_s": 80.0,
+    "all_support_body_advance": false,
+    "body_advance_during_swing": true
+  },
+  "motor_parameter_profile": "P003",
+  "hardware_configuration_copied": false,
+  "compiled_in_windows": false,
+  "project_tests_executed_in_windows": false,
+  "board_build_verified": false,
+  "hardware_validated": false
+}

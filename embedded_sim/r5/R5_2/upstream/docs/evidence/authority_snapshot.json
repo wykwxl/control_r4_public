@@ -1,0 +1,16 @@
+{
+  "source": "Current V0_1-R4_1 read-only API",
+  "points": 7023,
+  "t_range_s": [
+    0,
+    67
+  ],
+  "note": "Mathematical reference oracle only; does not establish eight-cycle dynamics validation",
+  "source_trajectory_sha256": {
+    "trajectory/api.py": "350bcc418a1f44511ba813a8bafa5f697b0b8f9a3e629fb6774dd137c8091c94",
+    "trajectory/_source_v1.py": "21357280a0cd1c97ac6fd6728f75b71ad7a697c7a7aa818159cda1559257635c",
+    "trajectory/_source_v1_1.py": "db0a0ffb7423fb7af619231e7246087ecbb116ea870b5ccf30fdc2a6158cf169",
+    "trajectory/__init__.py": "66927aeef565c07972df818a30962b06a9eeebbb0f6e7f8dccbdb096dda63fbf",
+    "trajectory/data/original_channels.json": "7272dca45c7e620181a68faf27dbd25e686bff95f6aa092c44df8481855333e5"
+  }
+}

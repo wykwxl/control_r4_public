@@ -1,0 +1,29 @@
+#!/bin/sh
+set -eu
+
+PROJECT_DIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+cd "$PROJECT_DIR"
+
+PYTHON_BIN=${PYTHON_BIN:-python3}
+PYTHONPATH="$PROJECT_DIR/src${PYTHONPATH:+:$PYTHONPATH}"
+export PYTHONPATH
+
+mkdir -p log/runtime log/data log/backups log/records
+
+if [ "$#" -eq 0 ]; then
+    set -- --help
+fi
+
+case "$1" in
+    test)
+        shift
+        exec "$PYTHON_BIN" -m unittest discover -s tests -v "$@"
+        ;;
+    migrate-legacy)
+        shift
+        exec sh "$PROJECT_DIR/scripts/migrate_legacy.sh" "$PROJECT_DIR" "$@"
+        ;;
+    *)
+        exec "$PYTHON_BIN" -m suction_app --project-root "$PROJECT_DIR" "$@"
+        ;;
+esac

@@ -1,0 +1,150 @@
+{
+  "status": "UNVERIFIED",
+  "hardware_execution_permitted": false,
+  "joints": [
+    {
+      "joint": "front_left_j1",
+      "motor_id": null,
+      "encoder_zero": null,
+      "direction": null,
+      "gear_ratio": null,
+      "real_mechanical_limits_rad": null,
+      "calibration_status": "UNVERIFIED"
+    },
+    {
+      "joint": "front_left_j2",
+      "motor_id": null,
+      "encoder_zero": null,
+      "direction": null,
+      "gear_ratio": null,
+      "real_mechanical_limits_rad": null,
+      "calibration_status": "UNVERIFIED"
+    },
+    {
+      "joint": "front_left_j3",
+      "motor_id": null,
+      "encoder_zero": null,
+      "direction": null,
+      "gear_ratio": null,
+      "real_mechanical_limits_rad": null,
+      "calibration_status": "UNVERIFIED"
+    },
+    {
+      "joint": "front_left_j4",
+      "motor_id": null,
+      "encoder_zero": null,
+      "direction": null,
+      "gear_ratio": null,
+      "real_mechanical_limits_rad": null,
+      "calibration_status": "UNVERIFIED"
+    },
+    {
+      "joint": "front_right_j1",
+      "motor_id": null,
+      "encoder_zero": null,
+      "direction": null,
+      "gear_ratio": null,
+      "real_mechanical_limits_rad": null,
+      "calibration_status": "UNVERIFIED"
+    },
+    {
+      "joint": "front_right_j2",
+      "motor_id": null,
+      "encoder_zero": null,
+      "direction": null,
+      "gear_ratio": null,
+      "real_mechanical_limits_rad": null,
+      "calibration_status": "UNVERIFIED"
+    },
+    {
+      "joint": "front_right_j3",
+      "motor_id": null,
+      "encoder_zero": null,
+      "direction": null,
+      "gear_ratio": null,
+      "real_mechanical_limits_rad": null,
+      "calibration_status": "UNVERIFIED"
+    },
+    {
+      "joint": "front_right_j4",
+      "motor_id": null,
+      "encoder_zero": null,
+      "direction": null,
+      "gear_ratio": null,
+      "real_mechanical_limits_rad": null,
+      "calibration_status": "UNVERIFIED"
+    },
+    {
+      "joint": "rear_left_j1",
+      "motor_id": null,
+      "encoder_zero": null,
+      "direction": null,
+      "gear_ratio": null,
+      "real_mechanical_limits_rad": null,
+      "calibration_status": "UNVERIFIED"
+    },
+    {
+      "joint": "rear_left_j2",
+      "motor_id": null,
+      "encoder_zero": null,
+      "direction": null,
+      "gear_ratio": null,
+      "real_mechanical_limits_rad": null,
+      "calibration_status": "UNVERIFIED"
+    },
+    {
+      "joint": "rear_left_j3",
+      "motor_id": null,
+      "encoder_zero": null,
+      "direction": null,
+      "gear_ratio": null,
+      "real_mechanical_limits_rad": null,
+      "calibration_status": "UNVERIFIED"
+    },
+    {
+      "joint": "rear_left_j4",
+      "motor_id": null,
+      "encoder_zero": null,
+      "direction": null,
+      "gear_ratio": null,
+      "real_mechanical_limits_rad": null,
+      "calibration_status": "UNVERIFIED"
+    },
+    {
+      "joint": "rear_right_j1",
+      "motor_id": null,
+      "encoder_zero": null,
+      "direction": null,
+      "gear_ratio": null,
+      "real_mechanical_limits_rad": null,
+      "calibration_status": "UNVERIFIED"
+    },
+    {
+      "joint": "rear_right_j2",
+      "motor_id": null,
+      "encoder_zero": null,
+      "direction": null,
+      "gear_ratio": null,
+      "real_mechanical_limits_rad": null,
+      "calibration_status": "UNVERIFIED"
+    },
+    {
+      "joint": "rear_right_j3",
+      "motor_id": null,
+      "encoder_zero": null,
+      "direction": null,
+      "gear_ratio": null,
+      "real_mechanical_limits_rad": null,
+      "calibration_status": "UNVERIFIED"
+    },
+    {
+      "joint": "rear_right_j4",
+      "motor_id": null,
+      "encoder_zero": null,
+      "direction": null,
+      "gear_ratio": null,
+      "real_mechanical_limits_rad": null,
+      "calibration_status": "UNVERIFIED"
+    }
+  ]
+}

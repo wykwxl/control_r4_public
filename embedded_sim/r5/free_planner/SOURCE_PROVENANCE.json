@@ -1,0 +1,188 @@
+{
+  "archive": "C:\\Users\\Designer_02\\Documents\\xwechat_files\\wxid_k1bgo6b4tqs122_0347\\msg\\file\\2026-12\\control_keyboard.zip",
+  "archive_sha256": "f0bcb92ae743543824e58f9ea546a950373faa6afd1c8aaf760e777c4a2f5df0",
+  "date": "2026-12-02",
+  "scope": "Original keyboard import provenance before the in-place integration below. Imported hashes describe the original snapshot.",
+  "files": {
+    "src/main.cpp": {
+      "archive_path": "control/embedded_sim/r5/R5_1/src/main.cpp",
+      "archive_sha256": "fc33083fe703e3f091f598b91bbe868571a67de6af1aec67e93c17ba152f14e3",
+      "imported_sha256": "c90f470246d3c798b077197d752c0ffd25eb17ef78d5352d84853f627882ffdd",
+      "adapted": true
+    },
+    "src/segmented_planner.hpp": {
+      "archive_path": "control/embedded_sim/r5/R5_1/src/segmented_planner.hpp",
+      "archive_sha256": "81b85bfc97c0f28c7c2c9a9bc0fbcbefc2417c9cdec5712042ffc901f44086c4",
+      "imported_sha256": "81b85bfc97c0f28c7c2c9a9bc0fbcbefc2417c9cdec5712042ffc901f44086c4",
+      "adapted": false
+    },
+    "config/v0_r4.hpp": {
+      "archive_path": "control/embedded_sim/r5/R5_1/config/v0_r4.hpp",
+      "archive_sha256": "98a749a0f1446b08a522704738322dfc5e1baef6bf5f38d35eb361b61fe6a1dd",
+      "imported_sha256": "98a749a0f1446b08a522704738322dfc5e1baef6bf5f38d35eb361b61fe6a1dd",
+      "adapted": false
+    },
+    "tests/online_segment_test.cpp": {
+      "archive_path": "control/embedded_sim/r5/R5_1/tests/online_segment_test.cpp",
+      "archive_sha256": "f0022ae8debea6182dc0150bdbe95dd4dc33a9a5a7698c6b56c85ea2b26397cb",
+      "imported_sha256": "d3cfdea43ec9ae6865cd44598aa9c0186d89d0e2119cb468de6b9e50fd5b39be",
+      "adapted": true
+    }
+  },
+  "adaptations": [
+    "Independent source/build/binary/route; old fixed-chain planner files unchanged.",
+    "Hardware export rejected and replaced with inert sampler; identity differs from R5_1.",
+    "Native Servo replay, P003 gains, bias changes, shared controllers, production adapters and archived binaries not imported.",
+    "Archived planning settings private to this simulation copy; no runtime config is read.",
+    "Window title distinguishes the free planner; online integration test additionally rejects hardware export."
+  ],
+  "local_peak_diagnostics": {
+    "date": "2026-12-02",
+    "scope": "Track swing IK residual, support IK residual and support-foot drift with simulated phase and time. Original motion and validation gates retained.",
+    "imported_source_hashes_preserved_above": true,
+    "current_sha256": {
+      "src/main.cpp": "85f522260edbc0b79be6b6ec2ee210e8ba4c16d80163b82dbb2a607b72e27e23",
+      "src/segmented_planner.hpp": "f047ce14e7bf2727480febc77544e50c8402899c728103d11088570a259f7726"
+    },
+    "verification": "Static diff and protected file identity checks passed. User-pasted RK3588 FR single-swing run reports PASS and all three SEGMENT_PEAK records. See runtime/import_history/KEYBOARD_20261202/board_fr_single_step_20261202.json."
+  },
+  "integration": {
+    "archive": "control_v3_1.zip",
+    "sha256": "b66734a7733cbe6c60151e14c5116ddff44fd818dcb36d03322265f86770bc33",
+    "date": "2026-12-16",
+    "prefix": "control_v3/embedded_sim/r5/R5_1/",
+    "scope": "Shared planner, explicit dual-turn profiles and native Servo simulation only. Classic 10-degree reference export remains separate from keyboard profiles.",
+    "sources": {
+      "config/v0_r4.hpp": "6003758508d7339177591d955e8a7f50c1cdde472f6b6804e17b24d90f956640",
+      "src/main.cpp": "051ee2f5c7a2c89f2e4cb418360be76224c16c05c605d4581e07503ae48f9783",
+      "src/segmented_planner.hpp": "5ac747c278ff72fb0b1504a163221348c70becc64690fb30c56f1d920f46a28f",
+      "src/swing_clock.hpp": "81208c53a9ac2548db142cc4d483fbd6f0032282e51c0dd2f0053a2d426359bc",
+      "src/servo_sim.hpp": "126a7bcfc129740d52274bba595ca2ab64cd29fa0f54fecabf86a44bcd4ffe22",
+      "src/servo_viewer.hpp": "35ef14a3c76611b693b02554ea5216a4cf0cd36c60f74f5e0d493464551fc5db",
+      "src/deployment_replay.cpp": "64b9fdaeb608aa6e61f09e559d1c9f5a92aa31e43d53bfb4cfaa194a064e77ad",
+      "tests/swing_clock_test.cpp": "5b1f50e77c2d6c57c12516dd711329c4f1f325ef858a2e9189f17c36862cb27c",
+      "tests/turn_accuracy_test.py": "505288ec2bcdb71304d35d122d37900d4a2830a71d90bfed7bc5fdfc19405d24",
+      "tests/online_segment_test.cpp": "7a8a3b25303a94a492d8f4783820faad74663d7ce255aa856f7fc11abb759781"
+    }
+  },
+  "free_cache_baseline": {
+    "source_sha256": "d315696c1cc6efe3706f4621f568b112d60e26a93fb18aefb3339d2f9496966d",
+    "adapter_sha256": "ddc270387a4f8067892eeb8abc9c20cfc7b7b5549d78310f8ebeb1742024e8ca",
+    "entries": {
+      "1a": {
+        "folder": "2877a17a94e8596dac3c",
+        "csv_sha256": "96ecf87b3e1b3ad3e50e9d96db31acc724e41791980dbaac01937853e9835d0a",
+        "manifest_sha256": "c5c7b5349872fee11b334d8cf9d81f36b5339d99213326c8573c59b47a2280c8"
+      },
+      "1d": {
+        "folder": "a1eddb7b13d869d0608b",
+        "csv_sha256": "055850976fbdfb73d01655e6c49c093b864e8fb00d0e58f53e1b4cf7de43190d",
+        "manifest_sha256": "eaf8893463b2251de0534f913bfa4a0588c912694266a42e8fbabaaf87e462bf"
+      },
+      "1w": {
+        "folder": "e93245690698c4dd8aac",
+        "csv_sha256": "ff627c417dec1d5083766a594008691a55c9900c03dd3268d5251ab3abd791c3",
+        "manifest_sha256": "d7f75982ef08ca3bed3547186de56aaecca654f6d27525d7f149c1be60582c71"
+      },
+      "2w": {
+        "folder": "a6a121fb2d2d019ed2ff",
+        "csv_sha256": "b3149318af839063568d277cf6951142211f8802f171c1a88e4e446ed12e2dcf",
+        "manifest_sha256": "80820f5ba838537bccb9b9ef02f44e6d241984cf264f9f2aa069e8fba61eadcd"
+      },
+      "2w4s": {
+        "folder": "1b049452b55880712d66",
+        "csv_sha256": "f6eb27754211d5c4d10ddf74df6d3147d56f7bdb00f5e0f017c08e8ca832a592",
+        "manifest_sha256": "4e2ecba8479f701cbf7f9f5ba11bdf20322e55cd17aec32fc13041de94a54509"
+      },
+      "3a": {
+        "folder": "53cbbaad39e67037f513",
+        "csv_sha256": "41f0874c632be770dba5d57a4a6a4ff90be49666b51af9992dcd667e35257e9c",
+        "manifest_sha256": "86b4068712b49ae8e4912e359757dea0635727e0341624ff2c52fa6583e172c3"
+      },
+      "3w": {
+        "folder": "3569b5399dca77d40492",
+        "csv_sha256": "e7b1507762008e4dbcd3c03ccb0d069049c5dc12618e94c2932fc064ff2cf45c",
+        "manifest_sha256": "1e5fae362007a082b55969b12b3633aa7b5eecbf3d52cdb855ef4d8bc453aa90"
+      },
+      "4s": {
+        "folder": "5d0d73ebadb8a51e7017",
+        "csv_sha256": "630577cb41024dca7e640c1c5a0b6ffc22bbf5fc3eb4a21afbf0430d606005de",
+        "manifest_sha256": "efe19d317d5a182519f59ff4d8a14b1b15fddc1198ece528b57c7db49c5ee459"
+      },
+      "4w": {
+        "folder": "97e96b72bf38db59f69e",
+        "csv_sha256": "7fcc466d242d6afc9ba1831f70775e9119b5e6390282cb677d59a17e1e093a92",
+        "manifest_sha256": "a87ba25241a047554f7d0494ca1031252a4994da8f34c308fd1ec6fc617f29c6"
+      }
+    },
+    "reader": {
+      "adapter_sha256": "b9c6c199aa9c2df1941f5d139f151fa96a549a3bc5e1bda35981b1fed2f4bc7d",
+      "source_sha256": "16f4bd9f82f7c824a478075db014cc3af2483e9a2649f57184067bff9f881ca7",
+      "servo_sha256": "2203e32ca0bad3215058a483fef8fec06e30449807c9e97d19b4e286d096023f"
+    },
+    "previous_reader_b3": {
+      "adapter_sha256": "28820102cac50f1e66d1932fb12533962c91134e7eae341694be700eda98b733",
+      "source_sha256": "344cdcee4af55c3a104400be3b5a03e94857dabdf179ca5ed06e4d01d9ff9c36",
+      "servo_sha256": "2203e32ca0bad3215058a483fef8fec06e30449807c9e97d19b4e286d096023f"
+    },
+    "previous_reader_stick016": {
+      "source_sha256": "371c92adbf9b4ab006fec784fcb1b8fd9e9bef00368e7d1cd8e37f1ed4817e26",
+      "adapter_sha256": "ae7cde87892aa847a42fd66bd61f07f150ce5902aa239796cdd5fca5152b8136",
+      "servo_sha256": "6966b01ebbcbb763fa888abe1321f5e4be6184febcab2df285070e7333afb148"
+    },
+    "previous_reader_20261218_cycles": {
+      "source_sha256": "27387ec6023f6e6e93f858b748192fa18a45415e484e205fb79b87556cfa3795",
+      "adapter_sha256": "3b8598600567e8d051744298e195c488a616653cce13c0ce994848fd7fe62f2d",
+      "servo_sha256": "f0f8f6b858a213ef57d9aae39a10b1a54f33e259239345d4e5e63d1ceffa0bde"
+    },
+    "previous_reader_20261217_v3": {
+      "source_sha256": "acd687a2a21732bc212547ceaf348f2dd06a95bf22a3c7c77dd678c6eb47f860",
+      "adapter_sha256": "8b42d0e50b2ed8269117a608493458b8385e3f19c1b1a332b440e4fdb3a95625",
+      "servo_sha256": "f0f8f6b858a213ef57d9aae39a10b1a54f33e259239345d4e5e63d1ceffa0bde"
+    },
+    "previous_reader_20261217_9of9": {
+      "source_sha256": "1758d669baa596662cdd103f299d5581bc353b04741b211e3a44afdcb13c3d34",
+      "adapter_sha256": "f83940a40825dbf84f8db3d0c8e1eb407d60e4c63c078e5487e5b07871d5c8d6"
+    },
+    "previous_reader_20261218_fr4": {
+      "source_sha256": "3a16c9eca66f0d121b79304260d8b6b506bbec18f9e4f3097c60c1b5e47e0c2f",
+      "adapter_sha256": "669fc12ae29a32a5c4f7e7e311b09554d2cabefcec9de90b053ce2b84124213e",
+      "servo_sha256": "f0f8f6b858a213ef57d9aae39a10b1a54f33e259239345d4e5e63d1ceffa0bde"
+    },
+    "previous_reader_b2": {
+      "source_sha256": "371c92adbf9b4ab006fec784fcb1b8fd9e9bef00368e7d1cd8e37f1ed4817e26",
+      "adapter_sha256": "0f907802ca47b83419431d92692f199e6ad1d490ae07c4c39500e5fd8d80d692",
+      "servo_sha256": "2203e32ca0bad3215058a483fef8fec06e30449807c9e97d19b4e286d096023f"
+    }
+  },
+  "v3_control": {
+    "scope": "Motor-only W/S exports may select 2 or 4 identical rounds. Direction-specific ready markers are restricted to the matching motor-only path. Old V3 single commands and turns retain their own read-only fallback. 100 Hz, task-local lift Kp 30, 90 deg/s cap. Legacy free and P003 unchanged.",
+    "date": "2026-12-18",
+    "fr_round4": "Only 15/30 optimized 2w, four motor-only rounds: swing 13 saves 6% instead of 8%. Exclude both old inputs from reuse.",
+    "verification": "Check both exports, all 40 motor references and the original nine on TQ3588 before use."
+  },
+  "stick_model_03": {
+    "single": "control_v4.zip",
+    "single_sha256": "2141528e02bed05d64c9e12f05e85371715727fb33147126704d9a3eb75043a6",
+    "pair": "control_r4_turn30_v3(1).zip",
+    "pair_sha256": "421b4b1d07091feb812c0e7346f4727922534646494cd91a38734a6ced9d3f46",
+    "scope": "Only continuous simulation. V4 handovers, J5 blend, yaw relief, IK and V3 diagonal branches. No device IPC or new motion exports. Prior FR4, cycles and original V3 cache identities are read-only.",
+    "revision_1": "V4 wide Forward phase 2 to Right only: heading correction 1.7, last FL swing 3.8 s. Pair V3 dwell only: retain settled lift bias. Simulation only."
+  },
+  "stick_b3": {
+    "scope": "Continuous no-suction stick only. V4 wide optimized right exit uses FR. Returning to right reserves RL J1 rate for yaw trim. Pair V3 changes sustained backward motion from the third step.",
+    "files": {
+      "stick_model.cpp": "cc81dc4d7a1fe10f513f7f62ecf9805283bb51e11860f381e46e4c30157f1d9a",
+      "main.cpp": "72df8886123320879083c125c645427f7e872c54986c4b1274644a86f1b11baa",
+      "pair_v3.hpp": "183223a479cfdaa2ec7b23bbaf9878908b38c406b884b1ac62958504054f994a"
+    },
+    "rollback": "Restore B2 source, reader registration and both builds together."
+  },
+  "stick_b4_candidate": {
+    "scope": "V4 private exporter can reject a support or touchdown candidate after restoring its model checkpoint. No step is exported on rejection. Automatic wide standard V4 left transfers include a shortened FL reverse exit and immediate FL return to left. Manual starts, fixed cycles, guards and joint limits unchanged.",
+    "main.cpp": "3fc68f4c8579ef172cbdbad05f820c9cc0531fec83e77049a3e7f7d879e0092e",
+    "stick_model.cpp": "1e16616c7e1e6176283c866a4be9e61ea30732ea36bb7467f90c266220b3906b",
+    "forward_preview": "Opt-in V4 private W-after-W preview only. Interrupt at complete simulation frames and restore the landing snapshot before acknowledging withdrawal. Never withdraw a published segment.",
+    "verification": "Offline candidate only. Require unchanged-prefix, rollback, branch, PTY and reference regression on TQ3588 before considering installation."
+  }
+}

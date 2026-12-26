@@ -1,0 +1,124 @@
+{
+  "joint_order": [
+    "front_left_j1",
+    "front_left_j2",
+    "front_left_j3",
+    "front_left_j4",
+    "front_right_j1",
+    "front_right_j2",
+    "front_right_j3",
+    "front_right_j4",
+    "rear_left_j1",
+    "rear_left_j2",
+    "rear_left_j3",
+    "rear_left_j4",
+    "rear_right_j1",
+    "rear_right_j2",
+    "rear_right_j3",
+    "rear_right_j4"
+  ],
+  "index_base": 0,
+  "unit": "rad",
+  "coordinates": "right-handed MuJoCo model joint angles, not encoder angles",
+  "body_axes_HOME": {
+    "X": "front",
+    "Y": "left",
+    "Z": "up",
+    "HOME_world_orientation": "identity"
+  },
+  "SIDE": [
+    1,
+    -1,
+    1,
+    -1
+  ],
+  "logical_to_model": {
+    "J1": "q1=-SIDE*T; logical forward endpoint T=40deg, support T=-3deg",
+    "J2": "q2=SIDE*(lift35deg + logical support bias); disjoint swing/support weights",
+    "J3": "q3=-0.9*q1 in model coordinates",
+    "J4": "original nonlinear air/leveling function; no constant motor sign inferred"
+  },
+  "axes_in_moving_local_joint_frame": {
+    "front_left_j1": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "front_left_j2": [
+      1.0,
+      0.0,
+      0.0
+    ],
+    "front_left_j3": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "front_left_j4": [
+      1.0,
+      0.0,
+      0.0
+    ],
+    "front_right_j1": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "front_right_j2": [
+      1.0,
+      0.0,
+      0.0
+    ],
+    "front_right_j3": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "front_right_j4": [
+      1.0,
+      0.0,
+      0.0
+    ],
+    "rear_left_j1": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "rear_left_j2": [
+      1.0,
+      0.0,
+      0.0
+    ],
+    "rear_left_j3": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "rear_left_j4": [
+      1.0,
+      0.0,
+      0.0
+    ],
+    "rear_right_j1": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "rear_right_j2": [
+      1.0,
+      0.0,
+      0.0
+    ],
+    "rear_right_j3": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "rear_right_j4": [
+      1.0,
+      0.0,
+      0.0
+    ]
+  },
+  "planning_limits_are_not_real_mechanical_limits": true
+}

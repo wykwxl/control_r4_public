@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "protected_files": 62,
+  "forward_package_and_zip_unchanged": true,
+  "backward_experiment_source_unchanged": true,
+  "actual_reference_dependencies_unchanged": true,
+  "git_commit_executed": false,
+  "real_motor_commands_sent": 0
+}

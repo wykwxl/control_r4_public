@@ -1,0 +1,92 @@
+{
+  "passed": true,
+  "comparison_tolerance_rad": 1e-12,
+  "time_tolerance_s": 1e-12,
+  "reference_generator": "Actual original BackwardPlan + original StudyPlan/read_table/J4Hold + original model Mapping (MuJoCo 3.1.1); no mj_step, no motor access",
+  "samples": 5900,
+  "joint_values": 94400,
+  "axes": 16,
+  "axis_order": [
+    "front_left_j1",
+    "front_left_j2",
+    "front_left_j3",
+    "front_left_j4",
+    "front_right_j1",
+    "front_right_j2",
+    "front_right_j3",
+    "front_right_j4",
+    "rear_left_j1",
+    "rear_left_j2",
+    "rear_left_j3",
+    "rear_left_j4",
+    "rear_right_j1",
+    "rear_right_j2",
+    "rear_right_j3",
+    "rear_right_j4"
+  ],
+  "logical_time_interval_s": 0.01,
+  "logical_time_range_s": [
+    0,
+    58.99
+  ],
+  "source_export_vs_delivery_preview": {
+    "max_q_error_rad": 0.0,
+    "max_time_error_s": 0.0
+  },
+  "delivery_preview_vs_original_preflight_first17s": {
+    "samples": 1701,
+    "max_q_error_rad": 0.0,
+    "max_time_error_s": 0.0
+  },
+  "delivery_preview_vs_existing_8cycle_dynamics_raw_q_ref": {
+    "samples": 5900,
+    "stride_from_1khz": 10,
+    "max_q_error_rad": 0.0,
+    "max_time_error_s": 0.0,
+    "note": "Compared q_ref, not q_measured or internal C2-shaped target",
+    "npz_sha256": "4921f8cc607c52836f208212655dce33dfcf7a64eb3894037a62b8d82130719a"
+  },
+  "sections": {
+    "HOME": {
+      "samples": 300,
+      "max_q_error_rad": 0.0
+    },
+    "startup_cycle": {
+      "samples": 700,
+      "max_q_error_rad": 0.0
+    },
+    "steady_cycles_2_to_8": {
+      "samples": 4900,
+      "max_q_error_rad": 0.0
+    }
+  },
+  "phase_and_diagonal_samples_checked": 5900,
+  "J4_target_rad": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "J4_target_constant_all_samples": true,
+  "startup_HOME_entry_preserved": true,
+  "steady_swing_logical_deg": [
+    40,
+    -3
+  ],
+  "steady_support_logical_deg": [
+    -3,
+    40
+  ],
+  "J2_vs_forward_max_error_rad": 0.0,
+  "public_integration_and_mapping_files_byte_unchanged": {
+    "include/r4_position/integration.hpp": "741cb08ea12fa4ea8c382d94779bc2348136fef03ca7ce4f33756c1668c15c88",
+    "src/integration.cpp": "45d3a7d4a06a924e1198d4228afc2302245a1ea4c421789ff80e02d686113cd4",
+    "configs/16轴逻辑映射.csv": "153f6f20a15b0cd15ce21bc984fc28c91ad8593bcbe6e4cf83280882002ffe0a",
+    "configs/motor_mapping_UNCALIBRATED.csv": "2d2d68548d1bbdc1caa5688eec7af9db4ba4fc7619b723847caee97511edd96a",
+    "examples/offline_preview.cpp": "a354f494cff48cf6432e329d8a75318172c6f5f58753e92429470c738cdf5a4e"
+  },
+  "byte_identical_claim": false,
+  "byte_identical_note": "Numerical comparison with stated tolerances. CSV textual bytes are not a cross-source equivalence claim.",
+  "hardware_validated": false,
+  "hardware_access": false
+}

@@ -1,0 +1,124 @@
+<!doctype html>
+<!-- 功能与用途：提供R5联合任务、设备准备、独立试验和实时诊断界面。 -->
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>R5 联合试验台</title><link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar"><div class="brand"><span class="mark">R5</span><div><b>联合试验台</b><small>TQ3588 · R5</small></div></div>
+    <div class="top-right"><span id="network" class="pill muted">正在连接驱动板</span><span id="clock">—</span><button type="button" id="motor-estop" disabled aria-live="assertive" title="独立承托试验专用，一键尝试全轴卸力，保留泵阀。仅板端复位">软急停未连接</button></div></header>
+  <main>
+    <section class="intro"><div><h1>R5 控制与监测</h1><p>水平地面、独立承托试验。先检查设备状态，再选择联合或独立试验。</p></div><button id="export" class="secondary">导出本页数据</button></section>
+    <section id="fault" class="notice hidden" aria-live="polite"></section>
+    <section class="summary-grid">
+      <article class="metric"><span>当前电机状态</span><strong id="motor-state">—</strong><small id="motor-detail">等待实时采样</small></article>
+      <article class="metric"><span>本轮联合任务</span><strong id="task-state">未开始</strong><small id="task-detail">与当前实机状态分别显示</small></article>
+      <article class="metric"><span>最近采样周期间隔</span><strong id="dt">—<em>ms</em></strong><small id="work">工作耗时 —；100 Hz原始记录见板端日志</small></article>
+      <article class="metric"><span>支撑最小扭矩余量</span><strong id="margin">—<em>N·m</em></strong><small id="margin-detail">等待16轴完整反馈</small></article>
+    </section>
+    <div class="workspace">
+      <aside class="panel operator"><div class="panel-title"><h2>联合任务</h2><span id="access" class="pill muted">只读连接</span></div>
+        <label class="field">步态或试验<select id="profile"></select></label>
+        <label id="advance-mode-field" class="field hidden">放行方式<select id="advance-mode"><option value="manual">逐段放行</option><option value="auto">自动推进</option></select></label>
+        <label id="free-variant-field" class="field hidden">自由档位<select id="free-variant"><option value="">原自由 · 10° / 轮</option><option value="15-standard">V3 · 15° · 标准</option><option value="15-optimized">V3 · 15° · 优化前进</option><option value="30-standard">V3 · 30° · 标准</option><option value="30-optimized">V3 · 30° · 优化前进</option></select></label>
+        <label id="free-key-field" class="field hidden">方向与首腿<select id="free-key"></select></label>
+        <label id="cycles-field" class="field hidden">双足周期<select id="cycles"><option value="2">2 周期</option><option value="4">4 周期</option><option value="8">8 周期</option></select></label>
+        <div class="button-row"><button id="preflight" class="secondary" disabled>实时预检</button><button id="start" class="primary" disabled>开始任务</button></div>
+        <div class="current-step"><small id="step-caption">当前等待放行</small><strong id="step-label">尚未建立任务</strong><p id="step-condition">先按原流程启动两套后台，并回零到WAIT。</p></div>
+        <button id="next" class="advance" disabled>放行当前一段 <kbd>Enter</kbd></button>
+        <button id="stop" class="stop" disabled>停止推进，保持输出</button>
+        <p class="hint">一次点击只放行当前一段。停止推进不撤电机力，也不自动关泵或排气。关闭网页不停止后台任务。</p>
+        <section id="recovery" class="recovery hidden" aria-labelledby="recovery-title">
+          <h3 id="recovery-title">恢复与重新开始</h3>
+          <p id="recovery-state"></p>
+          <div class="button-row">
+            <button class="secondary" data-device="motor_hold" disabled>保持当前电机输出</button>
+            <button class="secondary" data-device="gas_start" disabled>启动吸盘监测</button>
+            <button class="secondary" data-device="gas_cancel" data-profile="single" disabled>撤销单足气路许可</button>
+            <button class="secondary" data-device="gas_cancel" data-profile="biped" disabled>撤销双足气路许可</button>
+            <button class="secondary" data-device="gas_vent" data-cup="all" disabled>四杯排气</button>
+            <button class="secondary" data-device="gas_off" data-cup="all" disabled>脱附后停泵关阀</button>
+            <button class="secondary" data-device="gas_service_stop" disabled>停止吸盘监测</button>
+            <button class="stop" data-device="motor_service_stop" disabled>停电机服务并尝试卸力</button>
+            <button class="secondary" data-device="motor_start" disabled>启动电机并回零</button>
+            <button class="secondary" data-device="motor_home" disabled>回零到 WAIT</button>
+          </div>
+        </section>
+        <details><summary>连接与控制密钥</summary><label class="field">控制密钥<input id="control-key" type="password" autocomplete="off" placeholder="粘贴控制密钥"></label><div class="button-row"><button id="connect-key" class="secondary">载入控制密钥</button><button id="disconnect-key" class="secondary">退出控制</button></div><p id="key-hint" class="hint">使用板端输出的完整地址打开时自动载入。</p></details>
+        <div id="action-message" class="action-message" aria-live="polite">没有待处理操作</div>
+        <div class="divider"></div><div class="panel-title"><h2>动作链</h2><span id="progress-text">0 / 18</span></div><ol id="program" class="program"></ol>
+      </aside>
+      <div class="content">
+        <section class="panel" id="device-panel">
+          <div class="panel-title"><h2>设备准备与独立试验</h2><span id="device-state" class="caption">等待板端状态</span></div>
+          <div class="button-row device-row">
+            <button class="secondary" data-device="gas_start">启动吸盘监测</button>
+            <button class="secondary" data-device="motor_start">启动电机并回零</button>
+            <button class="secondary" data-device="motor_home">回零到 WAIT</button>
+            <button class="stop" data-device="motor_hold">保持当前电机输出</button>
+          </div>
+          <details class="device-section" id="once-panel">
+            <summary>独立步态 · 仅电机</summary>
+            <label class="field">步态与档位<select id="once-profile">
+              <option value="15-standard">单足 V3 · 15° · 标准</option>
+              <option value="15-optimized">单足 V3 · 15° · 优化前进</option>
+              <option value="30-standard">单足 V3 · 30° · 标准</option>
+              <option value="30-optimized">单足 V3 · 30° · 优化前进</option>
+              <option value="pair-v2">双足 V2 · 30° 转向</option>
+            </select></label>
+            <label class="field" id="once-leg-field">起步腿<select id="once-leg">
+              <option value="">按方向默认</option><option value="1">1 左前</option><option value="2">2 右前</option>
+              <option value="3">3 左后</option><option value="4">4 右后</option>
+            </select></label>
+            <label class="field">前进 / 后退周期<select id="once-cycles" autocomplete="off" disabled>
+              <option value="1" selected>1 周期</option><option value="2">2 周期</option><option value="4">4 周期</option>
+            </select></label>
+            <p class="hint">转向仍执行一次。断链后可能继续完成全部已确认周期。</p>
+            <label class="hint"><input type="checkbox" id="once-isolated" autocomplete="off"> 吸盘硬件已物理隔离且服务已停</label>
+            <div class="button-row device-row">
+              <button disabled class="secondary" id="once-w" data-once="w">前进</button>
+              <button disabled class="secondary" id="once-s" data-once="s">后退</button>
+              <button disabled class="secondary" id="once-a" data-once="a">左转</button>
+              <button disabled class="secondary" id="once-d" data-once="d">右转</button>
+            </div>
+            <p class="hint" id="once-note" aria-live="polite">等待电机后台</p>
+            <p class="hint">独立承托、脚端脱附、泵阀 OFF。一次一条，停稳后自动续段，断链可能完成整轮。结束保持，下一次先回零。</p>
+          </details>
+          <details class="device-section"><summary>独立电机试验</summary>
+            <label class="field">选择试验<select id="motor-trial"></select></label>
+            <div class="button-row"><button class="secondary" data-device="motor_trial">启动独立试验</button><button class="secondary" data-device="motor_next">放行电机当前段</button></div>
+            <p class="hint">单足、双足各提供一个默认分段档。仅在独立承托、足端脱附且泵阀全 OFF 时使用，整机联动从「联合任务」启动。</p>
+          </details>
+          <details class="device-section"><summary>关节释放与锁回</summary>
+            <label class="field">选择关节<select id="diagnostic-joint"></select></label>
+            <div class="button-row"><button class="secondary" data-device="joint_release">释放选中轴</button><button class="secondary" data-device="joint_lock">锁回选中轴</button><button class="secondary" data-device="joint_lock" data-all="true">锁回全部</button></div>
+            <p id="joint-release-state" class="hint">等待关节状态</p>
+          </details>
+          <details class="device-section"><summary>吸盘独立操作</summary>
+            <label class="field">选择吸盘<select id="device-cup"><option value="4">ID4 左前</option><option value="8">ID8 右后</option><option value="12">ID12 右前</option><option value="16">ID16 左后</option><option value="all">全部四杯</option></select></label>
+            <div class="button-row"><button class="secondary" data-device="gas_pump">抽气</button><button class="secondary" data-device="gas_vent">排气</button><button class="secondary" data-device="gas_off">停泵关阀</button></div>
+            <div class="button-row device-row"><button class="secondary" data-device="gas_cancel" data-profile="single">取消单足气路许可</button><button class="secondary" data-device="gas_cancel" data-profile="biped">取消双足气路许可</button></div>
+          </details>
+          <details class="device-section"><summary>诊断与日志</summary>
+            <div class="button-row device-row"><button class="secondary" data-device="motor_validate">校验电机配置</button><button class="secondary" data-device="motor_check">停服时读取 STOP 反馈</button><button class="secondary" data-device="motor_logs">电机日志</button><button class="secondary" data-device="gas_status">吸盘详细状态</button><button class="secondary" data-device="gas_logs">吸盘日志</button><button class="secondary" data-device="scheduler_status">调度试验状态</button></div>
+          </details>
+          <details class="device-section"><summary>维护停服</summary>
+            <div class="button-row device-row"><button class="stop" data-device="motor_service_stop">停电机服务并尝试卸力</button><button class="secondary" data-device="gas_service_stop">停止吸盘监测</button></div>
+            <p class="hint">结束任务，确认机身独立承托、足端脱附且八路 OFF 后使用。</p>
+          </details>
+          <details id="device-result" class="device-section hidden"><summary>最近一次返回</summary><pre id="device-output"></pre></details>
+        </section>
+        <section class="panel"><div class="panel-title"><h2>四脚吸盘</h2><span id="gas-fresh" class="caption">等待反馈</span></div><div id="cups" class="cup-grid"></div><p class="hint">−20 kPa用于首次／重新吸附确认；确认后持续抽气。泵阀显示板端读回，离线或过期数据会变灰。</p></section>
+        <section class="panel"><div class="panel-title"><h2>压力变化</h2><div id="pressure-legend" class="legend"></div></div><canvas id="pressure-chart" height="205" aria-label="四吸盘压力曲线"></canvas><div class="chart-footer"><span>最近5分钟 · kPa</span><span>虚线：−20 kPa 建压参考</span></div></section>
+        <section class="panel"><div class="panel-title"><h2>16轴关节反馈</h2><span id="motor-fresh" class="caption">等待完整16轴采样</span></div>
+          <div class="table-scroll"><table><thead><tr><th>关节</th><th>目标 / 实际 °</th><th>误差 °</th><th>速度 °/s</th><th>反馈 / 需求 N·m</th><th>余量 N·m</th><th>Kp / Kd</th><th>驱动 / 绕组 ℃</th><th>反馈</th></tr></thead><tbody id="joints"></tbody></table></div>
+          <p class="hint">需求与余量按同帧的PD、补偿和最新反馈重算；余量是预算减去预测／反馈扭矩绝对值的较大者。只监控，不在线修改参数。</p>
+        </section>
+        <section class="panel"><div class="panel-title"><h2>单轴趋势</h2><div class="chart-tools"><select id="joint-select" aria-label="选择关节"></select><select id="metric-select" aria-label="选择曲线"><option value="angle">目标与实际角度 °</option><option value="torque">扭矩与需求 N·m</option><option value="error">跟踪误差 °</option><option value="speed">速度 °/s</option><option value="margin">支撑余量 N·m</option></select></div></div><canvas id="joint-chart" height="205" aria-label="单关节趋势"></canvas><div class="chart-footer"><span>每个页面共享同一个板端采集器</span><span id="joint-legend">青色：实际　蓝色：目标</span></div></section>
+        <section class="panel"><div class="panel-title"><h2>状态与诊断</h2><span class="caption">任务快照与当前实机状态独立</span></div><dl id="diagnostics" class="diagnostics"></dl><details><summary>查看原始监控快照</summary><pre id="raw">等待数据</pre></details></section>
+      </div>
+    </div>
+  </main><footer>R5 实物调试界面 · 显示约2 Hz，电机状态查询最多0.5 Hz · 原生100 Hz控制逻辑保持不变</footer>
+</body></html>

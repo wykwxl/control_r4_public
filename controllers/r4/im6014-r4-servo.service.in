@@ -1,0 +1,20 @@
+[Unit]
+Description=IM6014 shared R4_1/R4_2 sixteen-axis persistent support
+After=local-fs.target systemd-udev-trigger.service
+
+[Service]
+Type=simple
+WorkingDirectory=@ROOT@
+Environment=PYTHONUNBUFFERED=1
+Environment=IM6014_R4_VERSION=@VERSION@
+ExecStartPre="@PYTHON@" "@ROOT@/controllers/r4/service.py" prepare
+ExecStart="@ROOT@/build/@VERSION@/r4ctl" home --config "@ROOT@/runtime/R4_1/hardware.conf" --gait @VERSION@ --socket /run/im6014-R4_1.sock
+KillSignal=SIGTERM
+TimeoutStartSec=40
+TimeoutStopSec=5
+Restart=no
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

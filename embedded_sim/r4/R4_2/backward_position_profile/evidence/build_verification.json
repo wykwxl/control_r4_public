@@ -1,0 +1,23 @@
+{
+  "passed": true,
+  "environment": "WSL Ubuntu-22.04",
+  "compiler": "GNU C++ 11.4.0",
+  "language_requirement": "C++17",
+  "cmake_configuration": "Release, BUILD_TESTING=ON",
+  "build_directory_inside_package": false,
+  "ctest": {
+    "passed": 1,
+    "failed": 0,
+    "test": "frozen_trajectory_and_mock_gates"
+  },
+  "offline_test_groups": 24,
+  "forward_baseline_ctest": {
+    "passed": 1,
+    "failed": 0,
+    "original_package_modified": false
+  },
+  "reference_exporter": "Original sources + MuJoCo 3.1.1 read-only model verification; mj_step_calls=0",
+  "delivery_runtime_dependencies": "C++17 standard library only; no MuJoCo/Python/SDK",
+  "MSVC_validated": false,
+  "hardware_access": false
+}

@@ -1,0 +1,14 @@
+{
+  "reused_package": "R4_J1_30_Position_V1",
+  "frozen_math_from": "R4_J1_40_No_Self_Collision and existing C++17 delivery",
+  "source_runtime_dependency": false,
+  "simulation_model_sha256": "95A1BD552CA3ABBAC767ADB9BF4086977B307A5EC466361A9BC71396D3E09846",
+  "preflight_sha256": "09514fec085a713543beda980ee42e9d07c34c4670c8440745b04638096a6c77",
+  "J4_initial_target_rad": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "trajectory_changes_only": "J1 40deg, J3 36deg, J4 original HOME-held; timing/mirrors/J2 unchanged"
+}

@@ -1,0 +1,28 @@
+{
+  "source": "models/r4-1/climb_robot_r4_1_torque20.xml",
+  "source_sha256": "e11302b42176e7435dc8ac38ef3e0ca4d3bd15c65b4b79d1d9c44b94d43b6321",
+  "local_copy_sha256": "e11302b42176e7435dc8ac38ef3e0ca4d3bd15c65b4b79d1d9c44b94d43b6321",
+  "xml_modified": false,
+  "self_collision": "Official proxy masks and explicit pairs retained",
+  "assets": {
+    "chassis_111.stl": "f145722d21ea38c97c25e46cdcb9496f5334ffdfae6a7bcb2cd0dbbf772661a4",
+    "chassis_part_1.stl": "b8424a280db7723da325e67dfeed5c8326273860278dd760c13361f0aebde3bc",
+    "chassis_part_2.stl": "0fe53fb3ec0fc34e5f404d8b95c5cbbf9097e3aa1748b331af9963b3acd736b3",
+    "chassis_part_3.stl": "810245289a5fcaaa9c2ce462c348b3614b0cce42405379d6a93b3240cc5db43e",
+    "im6014.stl": "984a25f280977b5a29e20aa2ab64e053edf50cd2a6a61d1de6ece5c7bdfc0f36",
+    "mirror_p_lg_07.stl": "7ab2ed14d8410ee8f4da50a6b0f8cd4b80c1e1ee42729c18b0a787dad3ef1c13",
+    "p_lg_01.stl": "8b2272d9a9237cbd535af13e286c578f7a6e655849f105fdcfe20d7ab469a4d8",
+    "p_lg_02.stl": "8440705143d062b1e6088a619f8fe3b51295329491785b878c266eaaac910488",
+    "p_lg_03.stl": "ac8f37e5dd1bc48448b63d36d5cf2913681a122312fb2c6ccc1b6c944bd44dfa",
+    "p_lg_06.stl": "dc43bc3cd8541c05f79d0e8c7647fa83b05154a5624a3e8b43d757be5c07479a",
+    "p_lg_07.stl": "9ac48e3798c8f8d1b95983a06d4fdca97377456aeec4b52d8ff39fc83ddd7dcf",
+    "p_lg_09.stl": "17561989a6f20534e1e2edf7af7850d75552562e9399f8d33ec9c49a0b422bae",
+    "p_lg_10_x.stl": "216d1439dd51eb3d4106e5609cf9b98e921c3dc602564c86facaf9268d30ac60",
+    "p_lg_11_x.stl": "909c0ce57e1566d5ad76dbb3e0706f3e24b784bd5ff1b62a1e2ddf762294a21b",
+    "p_ty_05.stl": "8363b29f9b9302ba4081a1fcb866441b2d1d87f69ff00d3902370849344a36ef",
+    "p_xp_01.stl": "352ab2a46b52a53edf66e94cb4db52d8de0f0c84580cb8e67a4f296feb218b24",
+    "xru_1008.stl": "a83507612728c5a6ea3d4820617b62c9ded1bea9d96ee33ea3f343c3f137ea45",
+    "xx_01.stl": "d454fa872bc0dadb9eff95e8434091a8a6ac8afd67af32e3963d88ff6ebe740d",
+    "xx_02.stl": "383dedef6b72a48a12ada0ef87caa2ee828cd597e2ee9fd91b484ed4b1960e34"
+  }
+}

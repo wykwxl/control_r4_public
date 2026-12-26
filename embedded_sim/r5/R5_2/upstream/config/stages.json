@@ -1,0 +1,52 @@
+{
+  "time_unit": "s",
+  "position_unit": "model rad",
+  "leg_aliases": {
+    "FL": "front_left",
+    "FR": "front_right",
+    "RL": "rear_left",
+    "RR": "rear_right"
+  },
+  "leg_order": [
+    "FL",
+    "FR",
+    "RL",
+    "RR"
+  ],
+  "joints_per_leg": [
+    "J1",
+    "J2",
+    "J3",
+    "J4"
+  ],
+  "home_interval": [
+    0,
+    3
+  ],
+  "startup_interval": [
+    3,
+    11
+  ],
+  "steady_start": 11,
+  "steady_period": 8,
+  "half_period": 4,
+  "prepare_s": 0.5,
+  "active_half_s": 3.5,
+  "diagonals": [
+    [
+      "FL",
+      "RR"
+    ],
+    [
+      "FR",
+      "RL"
+    ]
+  ],
+  "J4_level_active_window_s": [
+    1.2,
+    2.9
+  ],
+  "prepare_semantics": "Position hold only; no active load pre-transfer",
+  "startup_repeatable": false,
+  "endpoint_semantics": "Half-open intervals; final exported endpoint is for checking, not a duplicate command"
+}

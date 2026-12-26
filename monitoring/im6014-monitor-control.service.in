@@ -1,0 +1,8 @@
+[Unit]
+Description=IM6014 R5 workbench control executor
+
+[Service]
+Type=simple
+WorkingDirectory=@ROOT@
+Environment=PYTHONUNBUFFERED=1
+ExecStart="@PYTHON@" -m monitoring.broker

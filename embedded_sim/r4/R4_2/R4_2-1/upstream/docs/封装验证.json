@@ -1,0 +1,76 @@
+{
+  "status": "PASSED",
+  "source_equivalence": {
+    "authority": "V1.1-C",
+    "source_files": {
+      "experiments/quadruped/r4/R4_J1_40_AntiFold_Support_V1/core.py": "2230d2fb7ee33dba83ce5e34fd10e85a394e778ae7f0eaf1772615f91cf01605",
+      "experiments/quadruped/r4/R4_J1_40_AntiFold_Support_V1/data/original_channels.json": "7272dca45c7e620181a68faf27dbd25e686bff95f6aa092c44df8481855333e5",
+      "experiments/quadruped/r4/R4_J1_40_AntiFold_Support_V1_1/core.py": "844f60fdb8f3f6b9efe07adcf73bac9bf9311ac8579f4f4a658899b622782089",
+      "experiments/quadruped/r4/R4_J1_40_AntiFold_Support_V1_1/profiles.json": "a0a3e1ac60f0a556543684e033a557bd7435c18961ebcdad3d2952eeb56101a7",
+      "experiments/quadruped/r4/R4_J1_40_AntiFold_Support_V1_1/tests.py": "67fc726d08c968c1babd8a6ff6a19b7a90bfad72e7f447d0a76006d8f33c814c",
+      "experiments/quadruped/r4/R4_J1_40_AntiFold_Support_V1_1/R4_ANTIFOLD_SUPPORT_V1_1_REPORT.md": "dee56379a616ce13e63d9ab0adf83086c1fb4fba542874f0ca8ee82f2c6371ab",
+      "experiments/quadruped/r4/R4_J1_40_AntiFold_Support_V1_1/results/C/8/summary.json": "ece53916de749fa7808fcf443a7a5a0af975d563ef8b9d671592e6017f6dfdd1",
+      "experiments/quadruped/r4/R4_J1_40_AntiFold_Support_V1_1/results/C/8/samples_1khz.npz": "8def192e894d59b3825d36841efe5210cc5b441bd657e9d7e5e834a6cde16409",
+      "experiments/quadruped/r4/R4_J1_40_No_Self_Collision/models/r4_no_self_collision_SIMDEV.xml": "95a1bd552ca3abbac767adb9bf4086977b307a5ec466361a9bc71396d3e09846",
+      "models/r4/climb_robot_r4_torque20.xml": "3f7d77810c166fedb41b00929548ec3be1ea3f4d7218b3c9ed735a91fa57fa3d"
+    },
+    "extraction": {
+      "V1_class_lines": [
+        38,
+        107
+      ],
+      "V1_1_class_lines": [
+        13,
+        33
+      ],
+      "method_AST_identical": true,
+      "changes": "Only imports, data loading and class/base identifiers adapted; mathematical methods unchanged"
+    },
+    "oracle_generated_by_original_implementation": true,
+    "oracle_100hz_samples": 6701,
+    "oracle_axes": 16,
+    "oracle_max_module_error_rad": 0.0,
+    "record_100hz_reference_max_error_rad": 1.5210055437364645e-14,
+    "authority_numpy_version": "1.26.4",
+    "original_model_and_results_unchanged": true
+  },
+  "detached_run": {
+    "passed": true,
+    "isolated_python_flag": true,
+    "external_temp_directory": true,
+    "unicode_spaces_path": true,
+    "tests": {
+      "passed": true,
+      "tests_run": 6,
+      "numpy_version": "2.3.5",
+      "oracle_samples": 6701,
+      "oracle_axis_values": 107216,
+      "max_error_rad": 0.0,
+      "finite_limit_grid_samples": 67001,
+      "C2_numeric_residual": [
+        1.2071249146095031e-08,
+        7.626732578813744e-08,
+        2.1076223500522275e-06
+      ],
+      "max_100hz_step_rad": 0.010891698838425501
+    },
+    "manifest": {
+      "SHA256_manifest_passed": true,
+      "files": 28
+    },
+    "manifest_after_examples": {
+      "SHA256_manifest_passed": true,
+      "files": 28
+    },
+    "query_and_phase_examples": true,
+    "export_rows": 6701,
+    "export_max_error": 0.0,
+    "ZIP_CRC": true,
+    "ZIP_files": 29
+  },
+  "GUI_included": false,
+  "GUI_reason": "Optional demo omitted to keep the trajectory package independent of original CAD/model/runtime",
+  "hardware_communication": false,
+  "dynamics_rerun": false,
+  "final_ZIP_recheck_record": "Adjacent .zip.validation.json; ZIP SHA-256 in adjacent .zip.sha256"
+}

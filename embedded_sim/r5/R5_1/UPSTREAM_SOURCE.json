@@ -1,0 +1,175 @@
+{
+  "integration_date": "2026-11-05",
+  "version": "R5_1",
+  "source_archive": "v0-2_r4-1.zip",
+  "archive_sha256": "4ce2ec6b0605f371fe15b879149ea9093d3d214206e11b6a9830e94dd4177574",
+  "model_family": "R5",
+  "model_sha256": "e11302b42176e7435dc8ac38ef3e0ca4d3bd15c65b4b79d1d9c44b94d43b6321",
+  "files": {
+    "CMakeLists.txt": "9d158d3891b2d7519632047dd0d2f7184da9850f5de480941cfbe0966724ab0a",
+    "README.md": "7db046a168e142849f328cd497bf347421b055f1325cd46a8f64c397d29f2264",
+    "config/v0_r4.hpp": "293e7637521f1d7a223e0930d30411221cf649240f94464e88ac38a255be7373",
+    "src/main.cpp": "c347bcba0c1a0e7fb24194c45eca3e2d29d005c6f7767229f77c9bc5e79d8a36"
+  },
+  "upstream_bytes_preserved": true,
+  "integration_overrides": "src/main.cpp: reversible CLI/export hooks and opt-in segmented forward path; original non-segmented branch and upstream bytes retained",
+  "source_archive_contains_model": false,
+  "simulation_gravity_feedforward_exported": false,
+  "suction_integration": false,
+  "compiled": true,
+  "tests_executed": true,
+  "hardware_tested": true,
+  "upstream_validation": "README reports seven non-endurance simulation checks; not executed or independently verified in this workspace",
+  "stage1_integration": {
+    "revision": 1,
+    "date": "2026-11-05",
+    "source_implemented": true,
+    "direction": "forward",
+    "manual_continuation": true,
+    "suction_integration": false,
+    "compiled": true,
+    "tests_executed": true,
+    "hardware_validated": true,
+    "sealed_feet_validated": false,
+    "acceptance_complete": true,
+    "board_fix_20261106": {
+      "resume_speed_cap_ramp_s": 0.1,
+      "boundary_limits_relaxed": false,
+      "pty_fixture_calibration_corrected": true,
+      "real_configuration_modified": false,
+      "board_retest_completed": true
+    },
+    "board_software_checks_passed": true,
+    "source_identity_output_received": false,
+    "hardware_tested": true,
+    "single_leg_board_result_20261106": {
+      "steps": 1,
+      "state": "STAGE_COMPLETE",
+      "run": 1,
+      "gate": 3,
+      "source_index": 836,
+      "post_completion_next_rejected": true,
+      "terminal_hold_retained": true,
+      "operator_motion_feedback": "左腿动作完整 就是速度有点快 整体平稳的",
+      "single_leg_motor_test_passed": true,
+      "speed_feedback": "somewhat fast; not yet quantified",
+      "speed_modified": false,
+      "pending": [
+        "two_leg_handoff",
+        "four_leg_round"
+      ],
+      "overall_acceptance_complete": false
+    },
+    "hardware_validation_scope": "R5_1 forward motor-only segmentation, holds, explicit continuation and finite completion",
+    "acceptance_evidence": "4 passing board software checks; one-leg terminal log plus operator feedback; partial four-leg log plus operator confirmation of later full completion",
+    "acceptance_date": "2026-11-06",
+    "four_leg_terminal_status_in_attachment": false,
+    "long_term_communication_validated": false,
+    "pending_observations": [
+      "speed feedback: somewhat fast, no parameter change",
+      "client ENOENT root cause remains unconfirmed; retain logs"
+    ],
+    "four_leg_board_result_20261106": {
+      "steps": 4,
+      "run": 2,
+      "visible_gates": [
+        {
+          "state": "STAGE_WAIT",
+          "kind": "ready_for_body",
+          "index": 310,
+          "run": 2,
+          "gate": 1
+        },
+        {
+          "state": "STAGE_WAIT",
+          "kind": "body_done_before_lift",
+          "index": 510,
+          "run": 2,
+          "gate": 2
+        },
+        {
+          "state": "STAGE_WAIT",
+          "kind": "landed_before_body",
+          "index": 736,
+          "run": 2,
+          "gate": 3
+        },
+        {
+          "state": "STAGE_WAIT",
+          "kind": "body_done_before_lift",
+          "index": 971,
+          "run": 2,
+          "gate": 4
+        },
+        {
+          "state": "STAGE_WAIT",
+          "kind": "landed_before_body",
+          "index": 1241,
+          "run": 2,
+          "gate": 5
+        },
+        {
+          "state": "STAGE_WAIT",
+          "kind": "body_done_before_lift",
+          "index": 1493,
+          "run": 2,
+          "gate": 6
+        }
+      ],
+      "last_displayed": {
+        "state": "CSV",
+        "kind": "body_done_before_lift",
+        "index": 1544,
+        "run": 2,
+        "gate": 6
+      },
+      "log_is_partial": true,
+      "full_terminal_status_in_attachment": false,
+      "operator_feedback": "和预期效果差不多 算是完整步态的拆解吧",
+      "operator_confirmed_later_completion": "这里只贴了部分日志，后续已完成四腿",
+      "completed_by_operator_report": true,
+      "visible_client_error": "[Errno 2] No such file or directory",
+      "client_error_root_cause_confirmed": false
+    }
+  },
+  "board_evidence_before_fix_20261106": {
+    "binary_capabilities_seen": true,
+    "support_control_revision": 8,
+    "stage_control_revision": 1,
+    "tests_passed": [
+      "r5_1_stage_control",
+      "r5_1_stage_adapter"
+    ],
+    "tests_failed": [
+      "r5_1_stage_pty",
+      "r5_1_stage_export"
+    ],
+    "evidence": "user pasted TQ3588 ctest output",
+    "hardware_validated": false
+  },
+  "verification_environment": "TQ3588 drive board; user-provided CTest output",
+  "verification_scope": [
+    "r5_1_stage_control",
+    "r5_1_stage_pty",
+    "r5_1_stage_adapter",
+    "r5_1_stage_export"
+  ],
+  "local_project_execution": false,
+  "board_evidence_after_fix_20261106": {
+    "date": "2026-11-06",
+    "environment": "TQ3588 /root/control_r4/build/R5",
+    "source": "user-pasted CTest summary in current chat",
+    "test_seconds": {
+      "r5_1_stage_control": 0.01,
+      "r5_1_stage_pty": 5.12,
+      "r5_1_stage_adapter": 0.21,
+      "r5_1_stage_export": 21.12
+    },
+    "total_seconds": 26.46,
+    "passed": 4,
+    "failed": 0,
+    "source_identity_output_received": false,
+    "hardware_tested": false,
+    "acceptance_complete": false
+  }
+}

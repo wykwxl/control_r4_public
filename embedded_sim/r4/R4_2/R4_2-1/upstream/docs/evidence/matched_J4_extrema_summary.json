@@ -1,0 +1,20 @@
+{
+  "V1_T3": {
+    "J4_range_deg": [
+      -19.56324126008021,
+      1.0938067976791375
+    ],
+    "primary_plate_gap_at_extrema_mm": 62.10335084850823,
+    "existing_crossing_pairs": 4,
+    "continuous_full_robot_certified": false
+  },
+  "V1_1_C": {
+    "J4_range_deg": [
+      -18.286644098610243,
+      1.0932950142634426
+    ],
+    "primary_plate_gap_at_extrema_mm": 64.70632420105514,
+    "existing_crossing_pairs": 4,
+    "continuous_full_robot_certified": false
+  }
+}

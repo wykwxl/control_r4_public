@@ -1,0 +1,18 @@
+component,r4_mass_kg,cad_export_mass_kg,source,note
+IM6014,0.515,0.177904430251,BH-部件重量.xlsx row 2,workbook value
+Mirror_P-LG-07,0.096972,0.0969722469052,BH-部件重量.xlsx row 7,workbook value
+P-BD-01,2.0345,2.03449797789,BH-部件重量.xlsx row 14,workbook value
+P-BD-02,0.44727,0.44727357014,BH-部件重量.xlsx row 11,workbook value
+P-BD-03-X,0.52141,0.521408095955,BH-部件重量.xlsx row 12,workbook value
+P-BD-05,0.4825,0.482495144434,BH-部件重量.xlsx row 13,workbook value
+P-LG-01,0.097049,0.0359441553506,BH-部件重量.xlsx row 3,workbook value
+P-LG-02,0.08303,0.0830268457366,BH-部件重量.xlsx row 4,workbook value
+P-LG-03,0.08303,0.0830268452896,BH-部件重量.xlsx row 4,workbook value
+P-LG-06,0.05387,0.0538664087319,BH-部件重量.xlsx row 6,workbook value
+P-LG-07,0.096972,0.0969722196999,BH-部件重量.xlsx row 7,workbook value
+P-LG-09,0.0362663374411,0.0362663374411,BH-001.xml MassProperties,not listed in workbook; CAD-export mass retained
+P-LG-10-x,0.03305,0.0330499131024,BH-部件重量.xlsx row 8,first/resin value selected
+P-LG-11-x,0.04131,0.0413115828734,BH-部件重量.xlsx row 9,first/resin value selected
+P-TY-05,0.01552,0.0155196636545,BH-部件重量.xlsx row 5,workbook value
+P-XP-01,0.10397,0.103965882922,BH-部件重量.xlsx row 10,workbook value
+XRU 1008.step,0.12,0.0146474621758,BH-部件重量.xlsx row 15,workbook value

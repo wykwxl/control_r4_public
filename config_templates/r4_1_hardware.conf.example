@@ -1,0 +1,56 @@
+# R4_1 / four independent RS485 channels. Fill actual stable device paths.
+version=R4_1
+port_front_left=UNSET_FRONT_LEFT
+port_front_right=UNSET_FRONT_RIGHT
+port_rear_left=UNSET_REAR_LEFT
+port_rear_right=UNSET_REAR_RIGHT
+# Order: FL j1..4, FR j1..4, RL j1..4, RR j1..4.
+# CH1 FL ID1..4; CH2 FR ID1..4; CH3 RL ID5..8; CH4 RR ID5..8.
+# Address is (port, ID); repeated IDs on different channels are intentional.
+motor_ids=1,2,3,4,1,2,3,4,5,6,7,8,5,6,7,8
+# Zero entries are placeholders, NOT measurements; old biped data is not copied.
+directions=0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+directions_valid=false
+zero_rad=0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+zero_valid=false
+# These are XML development ranges, not confirmed mechanical ranges.
+# Revision 5 defaults to unrestricted hardware angles; old bounds are inactive.
+joint_angle_limits_enabled=false
+lower_deg=-90,-70,-90,-90,-90,-70,-90,-90,-90,-70,-90,-90,-90,-70,-90,-90
+upper_deg=90,70,90,90,90,70,90,90,90,70,90,90,90,70,90,90
+limits_valid=false
+trajectory=trajectories/R4_1/gait.csv
+rate_hz=100
+# Starting profile inherited from the biped load-support method, not a claim
+# that these gains have been validated on the four-legged machine.
+stance_kp=60,60,60,60,60,60,60,60,60,60,60,60,60,60,60,60
+stance_kd=1.2,1.2,1.2,1.2,1.2,1.2,1.2,1.2,1.2,1.2,1.2,1.2,1.2,1.2,1.2,1.2
+swing_kp=20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20
+swing_kd=0.4,0.4,0.4,0.4,0.4,0.4,0.4,0.4,0.4,0.4,0.4,0.4,0.4,0.4,0.4,0.4
+torque_budget_nm=10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10
+integral_gain_s_inv=0.5
+integral_deadband_deg=0.1
+support_blend_s=0.5
+tracking_scale_deg=2
+arrival_tolerance_deg=0.5
+arrival_dwell_s=0.3
+enable_s=1
+home_s=10
+
+# Shared support control revision 1 (2026-10-26); output-side units.
+integral_limit_nm=6
+integral_slew_nm_s=2
+integral_error_limit_deg=10
+integral_reference_speed_deg_s=5
+integral_velocity_error_deg_s=5
+integral_support_settle_s=0.15
+integral_headroom_fraction=0.15
+support_gate_enabled=true
+support_gate_error_deg=0.5
+support_gate_speed_deg_s=2
+support_gate_reference_speed_deg_s=1
+support_gate_position_step_deg=0.1
+support_gate_min_s=0.5
+support_gate_dwell_s=0.3
+support_gate_timeout_s=10
+support_gate_headroom_fraction=0.15

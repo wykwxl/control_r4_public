@@ -1,0 +1,137 @@
+{
+  "model": "Official R4-1 torque20, unchanged",
+  "method": "New STL raw triangles; reused project double precision BVH distance and strict transverse intersection tests",
+  "poses": 18,
+  "pairs_per_pose": 540,
+  "CAD_HOME_strict_crossing_pairs": [
+    [
+      "cad_front_left_foot_p_lg_10_x_1",
+      "cad_front_left_link3_xru_1008_step_1"
+    ],
+    [
+      "cad_front_left_foot_p_lg_11_x_1",
+      "cad_front_left_link3_im6014_2"
+    ],
+    [
+      "cad_front_right_foot_p_lg_10_x_1",
+      "cad_front_right_link3_xru_1008_step_1"
+    ],
+    [
+      "cad_front_right_foot_p_lg_11_x_1",
+      "cad_front_right_link3_im6014_2"
+    ],
+    [
+      "cad_rear_left_foot_p_lg_10_x_1",
+      "cad_rear_left_link3_xru_1008_step_1"
+    ],
+    [
+      "cad_rear_left_foot_p_lg_11_x_1",
+      "cad_rear_left_link3_im6014_2"
+    ],
+    [
+      "cad_rear_right_foot_p_lg_10_x_1",
+      "cad_rear_right_link3_xru_1008_step_1"
+    ],
+    [
+      "cad_rear_right_foot_p_lg_11_x_1",
+      "cad_rear_right_link3_im6014_2"
+    ]
+  ],
+  "families": {
+    "plate_J3": {
+      "min_sampled_gap_mm": 64.6608267529479,
+      "critical_pose": {
+        "variant": "V0_1-R4_1",
+        "time_s": "13.689999999997852",
+        "family": "plate_J3",
+        "geom_a": "cad_rear_right_foot_p_xp_01_1",
+        "geom_b": "cad_rear_right_link3_p_lg_07_1",
+        "gap_mm": "64.660826752947898",
+        "crossings": "0",
+        "strict_crossings": "0"
+      },
+      "strict_crossing_pairs": [],
+      "new_vs_CAD_HOME": []
+    },
+    "end_J3": {
+      "min_sampled_gap_mm": 0.0,
+      "critical_pose": {
+        "variant": "HOME_CAD",
+        "time_s": "0.0",
+        "family": "end_J3",
+        "geom_a": "cad_front_left_foot_p_lg_10_x_1",
+        "geom_b": "cad_front_left_link3_xru_1008_step_1",
+        "gap_mm": "0",
+        "crossings": "802",
+        "strict_crossings": "802"
+      },
+      "strict_crossing_pairs": [
+        [
+          "cad_front_left_foot_p_lg_10_x_1",
+          "cad_front_left_link3_xru_1008_step_1"
+        ],
+        [
+          "cad_front_left_foot_p_lg_11_x_1",
+          "cad_front_left_link3_im6014_2"
+        ],
+        [
+          "cad_front_right_foot_p_lg_10_x_1",
+          "cad_front_right_link3_xru_1008_step_1"
+        ],
+        [
+          "cad_front_right_foot_p_lg_11_x_1",
+          "cad_front_right_link3_im6014_2"
+        ],
+        [
+          "cad_rear_left_foot_p_lg_10_x_1",
+          "cad_rear_left_link3_xru_1008_step_1"
+        ],
+        [
+          "cad_rear_left_foot_p_lg_11_x_1",
+          "cad_rear_left_link3_im6014_2"
+        ],
+        [
+          "cad_rear_right_foot_p_lg_10_x_1",
+          "cad_rear_right_link3_xru_1008_step_1"
+        ],
+        [
+          "cad_rear_right_foot_p_lg_11_x_1",
+          "cad_rear_right_link3_im6014_2"
+        ]
+      ],
+      "new_vs_CAD_HOME": []
+    },
+    "J3_base": {
+      "min_sampled_gap_mm": 26.451144544330404,
+      "critical_pose": {
+        "variant": "HOME_CAD",
+        "time_s": "0.0",
+        "family": "J3_base",
+        "geom_a": "cad_front_left_link3_p_ty_05_1",
+        "geom_b": "cad_base_111_1",
+        "gap_mm": "26.451144544330404",
+        "crossings": "0",
+        "strict_crossings": "0"
+      },
+      "strict_crossing_pairs": [],
+      "new_vs_CAD_HOME": []
+    },
+    "link2_base": {
+      "min_sampled_gap_mm": 24.933088574286735,
+      "critical_pose": {
+        "variant": "HOME_CAD",
+        "time_s": "0.0",
+        "family": "link2_base",
+        "geom_a": "cad_front_left_link2_p_lg_06_1",
+        "geom_b": "cad_base_111_1",
+        "gap_mm": "24.933088574286735",
+        "crossings": "0",
+        "strict_crossings": "0"
+      },
+      "strict_crossing_pairs": [],
+      "new_vs_CAD_HOME": []
+    }
+  },
+  "continuous_solid_safety_certified": false,
+  "local_geometry_tool_sha256": "a53966bfd5200db853476f208973fcbc27da27731ce89b94131151b48fd751e1"
+}

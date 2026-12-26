@@ -1,0 +1,17 @@
+index_zero_based,joint,side,diagonal_group,units
+0,front_left_j1,LEFT,A_FL_RR,rad
+1,front_left_j2,LEFT,A_FL_RR,rad
+2,front_left_j3,LEFT,A_FL_RR,rad
+3,front_left_j4,LEFT,A_FL_RR,rad
+4,front_right_j1,RIGHT,B_FR_RL,rad
+5,front_right_j2,RIGHT,B_FR_RL,rad
+6,front_right_j3,RIGHT,B_FR_RL,rad
+7,front_right_j4,RIGHT,B_FR_RL,rad
+8,rear_left_j1,LEFT,B_FR_RL,rad
+9,rear_left_j2,LEFT,B_FR_RL,rad
+10,rear_left_j3,LEFT,B_FR_RL,rad
+11,rear_left_j4,LEFT,B_FR_RL,rad
+12,rear_right_j1,RIGHT,A_FL_RR,rad
+13,rear_right_j2,RIGHT,A_FL_RR,rad
+14,rear_right_j3,RIGHT,A_FL_RR,rad
+15,rear_right_j4,RIGHT,A_FL_RR,rad

@@ -1,0 +1,7 @@
+[Unit]
+Description=IM6014 R5 local workbench control socket
+
+[Socket]
+ListenStream=/run/im6014-monitor-control.sock
+SocketMode=0600
+RemoveOnStop=yes

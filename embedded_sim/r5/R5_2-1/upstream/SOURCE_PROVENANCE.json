@@ -1,0 +1,19 @@
+{
+  "controller_source": "../v1-1_r4",
+  "controller_source_role": "forward/backward trajectory, 16-axis interface, mode transitions, position PD and keyboard simulator",
+  "target_model": "../../models/r4-1/climb_robot_r4_1_torque20.xml",
+  "target_model_sha256": "e11302b42176e7435dc8ac38ef3e0ca4d3bd15c65b4b79d1d9c44b94d43b6321",
+  "target_model_revision_minimum": 4,
+  "backward_source_package": "../R4_J1_40_J4_Hold_Backward_Position_V1",
+  "backward_reference_samples_compared": 5900,
+  "backward_reference_max_q_error_rad": 0,
+  "r4_1_changes": [
+    "default model changed from models/r4 to models/r4-1 torque20",
+    "runtime rejects R4-1 model revisions older than 4",
+    "left and right nominal inside stride scales tuned independently for R4-1",
+    "boundary yaw feedback adds a bounded terminal braking half-cycle",
+    "build targets and CTest names are isolated with the r4_1 prefix"
+  ],
+  "hardware_transport": "NONE",
+  "hardware_validated": false
+}

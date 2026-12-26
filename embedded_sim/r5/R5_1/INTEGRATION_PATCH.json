@@ -1,0 +1,113 @@
+{
+  "description": "Reversible integration changes; optional segmented forward path added. Original non-segmented source and all upstream bytes retained.",
+  "replacements": [
+    {
+      "old": "  std::string log;",
+      "new": "  std::string log;\n  std::string hardwareTrajectory; // R5_1 integration: finite 100 Hz export only."
+    },
+    {
+      "old": "      << \"  --log PATH       record a CSV at 50 Hz\\n\"",
+      "new": "      << \"  --hardware-trajectory PATH export finite R5_1 targets at 100 Hz (requires --check-gait)\\n\"\n      << \"  --log PATH       record a CSV at 50 Hz\\n\""
+    },
+    {
+      "old": "      } else if (value(arg, \"--log\", text, i, argc, argv)) {",
+      "new": "      } else if (value(arg, \"--hardware-trajectory\", text, i, argc, argv)) {\n        options.hardwareTrajectory = text;\n      } else if (value(arg, \"--log\", text, i, argc, argv)) {"
+    },
+    {
+      "old": "  if (options.cycles < 1 || options.cycles > 1000000)",
+      "new": "  if (!options.hardwareTrajectory.empty() &&\n      (!options.checkGait || options.checkStatic || options.checkModel || options.continuous ||\n       options.model != V0_R4_1_MODEL))\n    throw std::runtime_error(\"R5_1 export requires a finite check-gait with the bound R5 model\");\n  if (options.cycles < 1 || options.cycles > 1000000)"
+    },
+    {
+      "old": "struct Viewer {",
+      "new": "#include \"hardware_export.hpp\"\n\nstruct Viewer {"
+    },
+    {
+      "old": "  std::unique_ptr<Viewer> viewer;",
+      "new": "  if (!options.hardwareTrajectory.empty() && std::abs(model->opt.timestep - .001) > 1e-12)\n    throw std::runtime_error(\"R5_1 export requires the delivered 1 kHz physics/control timestep\");\n  HardwareExport hardware(options.hardwareTrajectory);\n  hardware.sample(controller, 0.0);\n  std::unique_ptr<Viewer> viewer;"
+    },
+    {
+      "old": "    ++steps;\n    if (log && steps % 20 == 0) {",
+      "new": "    ++steps;\n    if (steps % 10 == 0) hardware.sample(controller, steps * .001);\n    if (log && steps % 20 == 0) {"
+    },
+    {
+      "old": "  return 0;\n}\n\n} // namespace",
+      "new": "  hardware.commit(); // Publish only after the original finite-gait checks pass.\n  return 0;\n}\n\n} // namespace"
+    },
+    {
+      "old": "    const Options options = parseOptions(argc, argv);",
+      "new": "    if (argc == 2 && std::string(argv[1]) == \"--export-identity\") {\n      std::cout << \"{\\\"version\\\":\\\"R5_1\\\",\\\"model_sha256\\\":\\\"\" R5_MODEL_SHA\n                   \"\\\",\\\"source_sha256\\\":\\\"\" R5_1_SOURCE_SHA \"\\\",\\\"rate_hz\\\":100}\\n\";\n      return 0;\n    }\n    const Options options = parseOptions(argc, argv);"
+    },
+    {
+      "old": "        const Vec3 base = Eigen::Map<const Vec3>(robot.data->xpos + 3 * robot.baseBody);\n        const Vec3 reference(robot.desiredBaseX, robot.desiredBaseY, supportBaseHeight);\n        const Vec3 correction = (reference - base) * v0_r4::base_feedback_gain;\n        for (int j = 0; j < 3; ++j) {\n          if (j == 0 && stage != Stage::BodyShift && stage != Stage::BodySettle)\n            continue;\n          robot.baseFeedback[j] += dt / v0_r4::feedback_time_constant *\n              (std::clamp(correction[j], -v0_r4::base_feedback_limit, v0_r4::base_feedback_limit) - robot.baseFeedback[j]);\n        }\n        const mjtNum desiredOrientation[4]{\n            std::cos(0.5 * robot.desiredBaseYaw), 0, 0,\n            std::sin(0.5 * robot.desiredBaseYaw)};\n        Vec3 rotationError;\n        mju_subQuat(rotationError.data(), desiredOrientation,\n                    robot.data->xquat + 4 * robot.baseBody);\n        robot.headingIntegral = std::clamp(\n            robot.headingIntegral + v0_r4::heading_integral_gain * rotationError.z() * dt,\n            -v0_r4::heading_integral_limit, v0_r4::heading_integral_limit);\n        for (int j = 0; j < 3; ++j)\n          robot.attitudeFeedback[j] += dt / v0_r4::feedback_time_constant *\n              (std::clamp(v0_r4::attitude_feedback_gain * rotationError[j] + (j == 2 ? robot.headingIntegral : 0.0),\n                          -v0_r4::attitude_feedback_limit, v0_r4::attitude_feedback_limit) - robot.attitudeFeedback[j]);\n        const Vec candidate = robot.solveIK(\n            desiredFeet(), targetAngles, supportBaseHeight);\n        slewTarget(candidate, dt);",
+      "new": "        updateReferenceIK(dt);"
+    },
+    {
+      "old": "  Controller(Robot &r, const Options &o) : robot(r), options(o) {",
+      "new": "  void updateReferenceIK(double dt) {\n        const Vec3 base = Eigen::Map<const Vec3>(robot.data->xpos + 3 * robot.baseBody);\n        const Vec3 reference(robot.desiredBaseX, robot.desiredBaseY, supportBaseHeight);\n        const Vec3 correction = (reference - base) * v0_r4::base_feedback_gain;\n        for (int j = 0; j < 3; ++j) {\n          if (j == 0 && stage != Stage::BodyShift && stage != Stage::BodySettle)\n            continue;\n          robot.baseFeedback[j] += dt / v0_r4::feedback_time_constant *\n              (std::clamp(correction[j], -v0_r4::base_feedback_limit, v0_r4::base_feedback_limit) - robot.baseFeedback[j]);\n        }\n        const mjtNum desiredOrientation[4]{\n            std::cos(0.5 * robot.desiredBaseYaw), 0, 0,\n            std::sin(0.5 * robot.desiredBaseYaw)};\n        Vec3 rotationError;\n        mju_subQuat(rotationError.data(), desiredOrientation,\n                    robot.data->xquat + 4 * robot.baseBody);\n        robot.headingIntegral = std::clamp(\n            robot.headingIntegral + v0_r4::heading_integral_gain * rotationError.z() * dt,\n            -v0_r4::heading_integral_limit, v0_r4::heading_integral_limit);\n        for (int j = 0; j < 3; ++j)\n          robot.attitudeFeedback[j] += dt / v0_r4::feedback_time_constant *\n              (std::clamp(v0_r4::attitude_feedback_gain * rotationError[j] + (j == 2 ? robot.headingIntegral : 0.0),\n                          -v0_r4::attitude_feedback_limit, v0_r4::attitude_feedback_limit) - robot.attitudeFeedback[j]);\n        const Vec candidate = robot.solveIK(\n            desiredFeet(), targetAngles, supportBaseHeight);\n        slewTarget(candidate, dt);\n  }\n\n#include \"segmented_planner.hpp\"\n\n  Controller(Robot &r, const Options &o) : robot(r), options(o) {"
+    },
+    {
+      "old": "  bool continuous = false;",
+      "new": "  bool continuous = false;\n  bool segmented = false;"
+    },
+    {
+      "old": "    if (arg == \"--headless\") {",
+      "new": "    if (arg == \"--segmented\") {\n      options.segmented = true;\n    } else if (arg == \"--headless\") {"
+    },
+    {
+      "old": "  if (!options.hardwareTrajectory.empty() &&\n      (!options.checkGait",
+      "new": "  if (options.segmented && (options.mode != MotionMode::Forward || options.continuous || options.checkModel || options.checkStatic))\n    throw std::runtime_error(\"segmented mode is finite forward gait only\");\n  if (!options.hardwareTrajectory.empty() &&\n      (!options.checkGait"
+    },
+    {
+      "old": "  Touchdown,\n  Done",
+      "new": "  Touchdown,\n  SegmentReady,\n  SegmentBeforeLift,\n  SegmentLandingSettle,\n  SegmentLanded,\n  Done"
+    },
+    {
+      "old": "  case Stage::Done: return \"done\";",
+      "new": "  case Stage::SegmentReady: return \"R5_STAGE_READY\";\n  case Stage::SegmentBeforeLift: return \"R5_STAGE_BEFORE_LIFT\";\n  case Stage::SegmentLandingSettle: return \"R5_STAGE_LANDING_SETTLE\";\n  case Stage::SegmentLanded: return \"R5_STAGE_LANDED\";\n  case Stage::Done: return \"done\";"
+    },
+    {
+      "old": "    stance[legIndex] = swingEnd;",
+      "new": "    stance[legIndex] = swingEnd;\n    if (options.segmented) { segmentLanding(actualLanding); return; }"
+    },
+    {
+      "old": "      if (phaseTime >= v0_r4::settle_time) {\n        beginBodyShift();",
+      "new": "      if (phaseTime >= v0_r4::settle_time) {\n        if (options.segmented) segmentHold(Stage::SegmentReady);\n        else beginBodyShift();"
+    },
+    {
+      "old": "    } else if (stage != Stage::Done) {\n      phaseTime += dt;",
+      "new": "    } else if (options.segmented && (segmentHolding() || stage == Stage::SegmentLandingSettle)) {\n      updateSegment(dt);\n    } else if (stage != Stage::Done) {\n      phaseTime += dt;"
+    },
+    {
+      "old": "                 phaseTime >= v0_r4::body_shift_settle_time) {\n        beginSwing();",
+      "new": "                 phaseTime >= v0_r4::body_shift_settle_time) {\n        if (!options.segmented) beginSwing();\n        else if (segmentReferenceStable >= .10) segmentHold(Stage::SegmentBeforeLift);\n        else if (phaseTime >= segmentSettleTimeout)\n          throw std::runtime_error(\"segmented body reference did not settle; no lift marker exported\");"
+    },
+    {
+      "old": "      if (stage != Stage::Done) {\n        updateReferenceIK(dt);",
+      "new": "      if (stage != Stage::Done && !segmentHolding()) {\n        updateReferenceIK(dt);"
+    },
+    {
+      "old": "    announceStage();\n    for (int s = 0; s < 4; ++s) {",
+      "new": "    recordSegment(oldTarget, dt);\n    announceStage();\n    for (int s = 0; s < 4; ++s) {"
+    },
+    {
+      "old": "  hardware.commit(); // Publish only after the original finite-gait checks pass.",
+      "new": "  if (options.segmented) {\n    if (controller.segmentMaximumStopRate > .11*kDeg || controller.segmentMaximumHoldBodyDrift > 1e-12 ||\n        controller.segmentMaximumAnchorMutation > 1e-12)\n      throw std::runtime_error(\"segmented stationary/anchor reference contract failed\");\n    std::cout << \"SEGMENT_AUDIT max_body_ik_residual_m=\" << controller.segmentMaximumIKResidual\n              << \" anchor_mutation_m=\" << controller.segmentMaximumAnchorMutation\n              << \" hold_body_reference_drift=\" << controller.segmentMaximumHoldBodyDrift << \"\\n\";\n  }\n  hardware.commit(); // Publish only after the original finite-gait checks pass."
+    },
+    {
+      "old": "                              v0_r4::touchdown_max_time) +\n                         1.0;",
+      "new": "                              v0_r4::touchdown_max_time) +\n                         1.0 + (options.segmented ? options.cycles *\n                           (2*Controller::segmentSettleTimeout+2*Controller::segmentMarkerSeconds)+Controller::segmentMarkerSeconds : 0.0);"
+    },
+    {
+      "old": "    std::cout << \"SEGMENT_AUDIT max_body_ik_residual_m=\"",
+      "new": "    std::cout << std::setprecision(12) << \"SEGMENT_AUDIT max_body_ik_residual_m=\""
+    },
+    {
+      "old": "              << \" anchor_mutation_m=\" << controller.segmentMaximumAnchorMutation",
+      "new": "              << \" measured_support_drift_m=\" << controller.segmentMaximumMeasuredSupportDrift\n              << \" anchor_mutation_m=\" << controller.segmentMaximumAnchorMutation"
+    },
+    {
+      "old": "    const double maximumDelta = v0_r4::max_reference_speed * dt;",
+      "new": "    const double maximumDelta = v0_r4::max_reference_speed * dt *\n        (options.segmented ? segmentResumeScale(dt) : 1.0);"
+    }
+  ]
+}

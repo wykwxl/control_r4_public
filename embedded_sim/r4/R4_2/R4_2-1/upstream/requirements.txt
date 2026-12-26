@@ -1,0 +1,2 @@
+# Tested: Python 3.12, NumPy 1.26.x and the NumPy version in detached verification.
+numpy>=1.26,<3

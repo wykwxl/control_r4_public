@@ -1,0 +1,30 @@
+{
+  "_source_v1.py": {
+    "source": "deliverables/R4_AntiFold_Support_V1_1_C_SIM_ONLY_20261027/trajectory/_source_v1.py",
+    "sha256": "21357280a0cd1c97ac6fd6728f75b71ad7a697c7a7aa818159cda1559257635c",
+    "copy_verbatim": true
+  },
+  "_source_v1_1.py": {
+    "source": "deliverables/R4_AntiFold_Support_V1_1_C_SIM_ONLY_20261027/trajectory/_source_v1_1.py",
+    "sha256": "db0a0ffb7423fb7af619231e7246087ecbb116ea870b5ccf30fdc2a6158cf169",
+    "copy_verbatim": true
+  },
+  "data/original_channels.json": {
+    "source": "deliverables/R4_AntiFold_Support_V1_1_C_SIM_ONLY_20261027/trajectory/data/original_channels.json",
+    "sha256": "7272dca45c7e620181a68faf27dbd25e686bff95f6aa092c44df8481855333e5",
+    "copy_verbatim": true
+  },
+  "demo/_pd_source.py": {
+    "source": "experiments/quadruped/r4/R4_MultiMotion_V1/mujoco_backend.py",
+    "sha256": "581fffba808f958731f6d930dafbcba8ed6b38547d9cf167af24034bc6e1e194",
+    "methods": [
+      "reset",
+      "send_position_targets",
+      "read_feedback",
+      "observe",
+      "step",
+      "summary"
+    ],
+    "adaptation": "class/import renamed; constructor replaced; method algorithm unchanged"
+  }
+}

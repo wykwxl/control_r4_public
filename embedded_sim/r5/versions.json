@@ -1,0 +1,426 @@
+{
+  "schema_version": 1,
+  "model_family": "R5",
+  "source_model_name": "R4-1",
+  "integration_date": "2026-10-28",
+  "status": "three_R5_profiles_source_integrated_pending_board_build_and_validation",
+  "source_archive": "r4-1.zip",
+  "source_archive_sha256": "8934177e6b462a76c8058cddf2708c5dadcf62a9e0fc9e6900643ed1840b1cf6",
+  "source_contains_gait": false,
+  "gait_classification": "not_applicable_model_only",
+  "default_model": "models/climb_robot_r4_1_torque20.xml",
+  "models": {
+    "10": {
+      "path": "models/climb_robot_r4_1_torque10.xml",
+      "sha256": "825633560d57dded0767fbd8278c5f6cc25b38ae7b52ffbc97b1b940e65af255",
+      "source_filename": "climb_robot_r4_1_torque10.xml"
+    },
+    "15": {
+      "path": "models/climb_robot_r4_1_torque15.xml",
+      "sha256": "372cbad54f394a9a72975e293148a270b816c7f0e8f0c691d4ad308a1982aaf2",
+      "source_filename": "climb_robot_r4_1_torque15.xml"
+    },
+    "20": {
+      "path": "models/climb_robot_r4_1_torque20.xml",
+      "sha256": "e11302b42176e7435dc8ac38ef3e0ca4d3bd15c65b4b79d1d9c44b94d43b6321",
+      "source_filename": "climb_robot_r4_1_torque20.xml"
+    }
+  },
+  "mesh_files": {
+    "models/meshes/im6014.stl": "984a25f280977b5a29e20aa2ab64e053edf50cd2a6a61d1de6ece5c7bdfc0f36",
+    "models/meshes/mirror_p_lg_07.stl": "7ab2ed14d8410ee8f4da50a6b0f8cd4b80c1e1ee42729c18b0a787dad3ef1c13",
+    "models/meshes/p_lg_01.stl": "8b2272d9a9237cbd535af13e286c578f7a6e655849f105fdcfe20d7ab469a4d8",
+    "models/meshes/p_lg_02.stl": "8440705143d062b1e6088a619f8fe3b51295329491785b878c266eaaac910488",
+    "models/meshes/p_lg_03.stl": "ac8f37e5dd1bc48448b63d36d5cf2913681a122312fb2c6ccc1b6c944bd44dfa",
+    "models/meshes/p_lg_06.stl": "dc43bc3cd8541c05f79d0e8c7647fa83b05154a5624a3e8b43d757be5c07479a",
+    "models/meshes/p_lg_07.stl": "9ac48e3798c8f8d1b95983a06d4fdca97377456aeec4b52d8ff39fc83ddd7dcf",
+    "models/meshes/p_lg_09.stl": "17561989a6f20534e1e2edf7af7850d75552562e9399f8d33ec9c49a0b422bae",
+    "models/meshes/p_lg_10_x.stl": "216d1439dd51eb3d4106e5609cf9b98e921c3dc602564c86facaf9268d30ac60",
+    "models/meshes/p_lg_11_x.stl": "909c0ce57e1566d5ad76dbb3e0706f3e24b784bd5ff1b62a1e2ddf762294a21b",
+    "models/meshes/p_ty_05.stl": "8363b29f9b9302ba4081a1fcb866441b2d1d87f69ff00d3902370849344a36ef",
+    "models/meshes/p_xp_01.stl": "352ab2a46b52a53edf66e94cb4db52d8de0f0c84580cb8e67a4f296feb218b24",
+    "models/meshes/xru_1008.stl": "a83507612728c5a6ea3d4820617b62c9ded1bea9d96ee33ea3f343c3f137ea45",
+    "models/meshes/xx_01.stl": "d454fa872bc0dadb9eff95e8434091a8a6ac8afd67af32e3963d88ff6ebe740d",
+    "models/meshes/xx_02.stl": "383dedef6b72a48a12ada0ef87caa2ee828cd597e2ee9fd91b484ed4b1960e34",
+    "models/meshes/chassis_part_1.stl": "b8424a280db7723da325e67dfeed5c8326273860278dd760c13361f0aebde3bc",
+    "models/meshes/chassis_part_2.stl": "0fe53fb3ec0fc34e5f404d8b95c5cbbf9097e3aa1748b331af9963b3acd736b3",
+    "models/meshes/chassis_part_3.stl": "810245289a5fcaaa9c2ce462c348b3614b0cce42405379d6a93b3240cc5db43e",
+    "models/meshes/chassis_111.stl": "f145722d21ea38c97c25e46cdcb9496f5334ffdfae6a7bcb2cd0dbbf772661a4"
+  },
+  "component_mass_kg": 13.641788,
+  "expected_nq": 23,
+  "expected_nv": 22,
+  "expected_nu": 16,
+  "logical_joint_order": [
+    "front_left_j1",
+    "front_left_j2",
+    "front_left_j3",
+    "front_left_j4",
+    "front_right_j1",
+    "front_right_j2",
+    "front_right_j3",
+    "front_right_j4",
+    "rear_left_j1",
+    "rear_left_j2",
+    "rear_left_j3",
+    "rear_left_j4",
+    "rear_right_j1",
+    "rear_right_j2",
+    "rear_right_j3",
+    "rear_right_j4"
+  ],
+  "profiles": {
+    "R5_1": {
+      "directory": "R5_1",
+      "gait_type": "single_leg",
+      "status": "source_integrated_pending_board_build_and_validation",
+      "executable": false,
+      "source_integrated": true,
+      "source_archive": "v0-2_r4-1.zip",
+      "source_archive_sha256": "4ce2ec6b0605f371fe15b879149ea9093d3d214206e11b6a9830e94dd4177574",
+      "integration_date": "2026-11-05",
+      "upstream_files_preserved": 4,
+      "model_sha256": "e11302b42176e7435dc8ac38ef3e0ca4d3bd15c65b4b79d1d9c44b94d43b6321",
+      "directions": [
+        "forward",
+        "left",
+        "right"
+      ],
+      "count_unit": "single_leg_swings",
+      "default_steps": 4,
+      "common_steps": [
+        1,
+        4,
+        8
+      ],
+      "gait_order": [
+        "front_left",
+        "rear_right",
+        "front_right",
+        "rear_left"
+      ],
+      "nominal_round_stride_m": 0.14,
+      "swing_clearance_reference_m": 0.115,
+      "swing_time_s": 1.25,
+      "body_shift_s": 1.2,
+      "body_settle_s": 0.2,
+      "startup_s": 2.5,
+      "settle_s": 0.5,
+      "turn_reference_deg_per_round": 5,
+      "maximum_joint_reference_speed_deg_s": 100,
+      "rate_hz": 100,
+      "simulation_control_hz": 1000,
+      "hardware_feedforward": "zero",
+      "suction_integration": false,
+      "hardware_validated": false,
+      "compiled": false,
+      "tests_executed": false,
+      "stage_control": {
+        "revision": 1,
+        "direction": "forward",
+        "source_implemented": true,
+        "cli": "R5_1 hw stage prepare/start/next/status/watch/hold",
+        "cache": "runtime/R5_1/stages",
+        "compiled": false,
+        "tests_executed": false,
+        "hardware_validated": false,
+        "acceptance_complete": false,
+        "suction_automatic": false
+      }
+    },
+    "R5_2": {
+      "directory": "R5_2",
+      "gait_type": "diagonal_pair_straight_only_antifold",
+      "status": "source_integrated_pending_board_build_and_calibration",
+      "executable": false,
+      "source_archive": "V1_1-R4_1_AntiFold.zip",
+      "source_archive_sha256": "c9c788c554512a8125ec0049f7fcc2931df0a0ddcbd00fc78f30dc05f95f2c82",
+      "upstream_internal_version": "V0_1-R4_1",
+      "source_manifest_verified_files": 63,
+      "upstream_files_preserved": 64,
+      "model_sha256": "e11302b42176e7435dc8ac38ef3e0ca4d3bd15c65b4b79d1d9c44b94d43b6321",
+      "directions": [
+        "forward"
+      ],
+      "diagonal_groups": [
+        [
+          "front_left",
+          "rear_right"
+        ],
+        [
+          "front_right",
+          "rear_left"
+        ]
+      ],
+      "command_rate_hz": 100,
+      "period_s": 8,
+      "warmup_s": 3,
+      "prepare_s": 0.5,
+      "prepare_semantics": "position hold only, no active load transfer",
+      "support_J2_bias_deg": 0,
+      "support_J4_extra_bias": false,
+      "J4_air_gain": 0.25,
+      "J4_level_window_active_s": [
+        1.2,
+        2.9
+      ],
+      "authoritative_reference_rows": 1901,
+      "position_source": "delivered 100Hz reference; startup once, steady cycle repeated",
+      "velocity_source": "5-point numerical derivative",
+      "cycles": [
+        1,
+        2,
+        4,
+        6,
+        8,
+        12
+      ],
+      "hardware_validated": false,
+      "compiled": false,
+      "tests_run": false,
+      "simulation_run": false
+    },
+    "R5_2-1": {
+      "directory": "R5_2-1",
+      "gait_type": "diagonal_pair_WSAD",
+      "status": "source_integrated_pending_board_build_and_calibration",
+      "executable": false,
+      "source_archive": "v1-1_r4-1.zip",
+      "source_archive_sha256": "d550573b67353a67150965f7d67ba89471ef79345ed3ee2dfd414db449302fac",
+      "model_sha256": "e11302b42176e7435dc8ac38ef3e0ca4d3bd15c65b4b79d1d9c44b94d43b6321",
+      "source_manifest_verified_files": 37,
+      "upstream_sources_preserved": true,
+      "directions": [
+        "forward",
+        "backward",
+        "left",
+        "right"
+      ],
+      "diagonal_groups": [
+        [
+          "front_left",
+          "rear_right"
+        ],
+        [
+          "front_right",
+          "rear_left"
+        ]
+      ],
+      "command_rate_hz": 100,
+      "warmup_s": 3,
+      "period_s": 7,
+      "simulation_yaw_control": true,
+      "hardware_yaw_feedback": false,
+      "hardware_turn_stop": "finite cycles, no 90-degree assertion",
+      "left_inner_stride_scale": -0.85,
+      "right_inner_stride_scale": -0.8,
+      "compiled": false,
+      "tests_run": false,
+      "simulation_run": false,
+      "hardware_validated": false,
+      "source_archive_contains_gait": true
+    }
+  },
+  "source_files": [
+    {
+      "archive_member": "r4-1/generate_r4_1.py",
+      "path": "embedded_sim/r5/upstream/generate_r4_1.py",
+      "bytes": 31926,
+      "sha256": "0825243e4ba0d74f04dab20682dd8ef4cdbc41a44cf09e1b103c7c4922c4fd7b"
+    },
+    {
+      "archive_member": "r4-1/meshes/im6014.stl",
+      "path": "embedded_sim/r5/models/meshes/im6014.stl",
+      "bytes": 4730684,
+      "sha256": "984a25f280977b5a29e20aa2ab64e053edf50cd2a6a61d1de6ece5c7bdfc0f36"
+    },
+    {
+      "archive_member": "r4-1/meshes/mirror_p_lg_07.stl",
+      "path": "embedded_sim/r5/models/meshes/mirror_p_lg_07.stl",
+      "bytes": 450084,
+      "sha256": "7ab2ed14d8410ee8f4da50a6b0f8cd4b80c1e1ee42729c18b0a787dad3ef1c13"
+    },
+    {
+      "archive_member": "r4-1/meshes/p_lg_01.stl",
+      "path": "embedded_sim/r5/models/meshes/p_lg_01.stl",
+      "bytes": 262184,
+      "sha256": "8b2272d9a9237cbd535af13e286c578f7a6e655849f105fdcfe20d7ab469a4d8"
+    },
+    {
+      "archive_member": "r4-1/meshes/p_lg_02.stl",
+      "path": "embedded_sim/r5/models/meshes/p_lg_02.stl",
+      "bytes": 466384,
+      "sha256": "8440705143d062b1e6088a619f8fe3b51295329491785b878c266eaaac910488"
+    },
+    {
+      "archive_member": "r4-1/meshes/p_lg_03.stl",
+      "path": "embedded_sim/r5/models/meshes/p_lg_03.stl",
+      "bytes": 468384,
+      "sha256": "ac8f37e5dd1bc48448b63d36d5cf2913681a122312fb2c6ccc1b6c944bd44dfa"
+    },
+    {
+      "archive_member": "r4-1/meshes/p_lg_06.stl",
+      "path": "embedded_sim/r5/models/meshes/p_lg_06.stl",
+      "bytes": 508884,
+      "sha256": "dc43bc3cd8541c05f79d0e8c7647fa83b05154a5624a3e8b43d757be5c07479a"
+    },
+    {
+      "archive_member": "r4-1/meshes/p_lg_07.stl",
+      "path": "embedded_sim/r5/models/meshes/p_lg_07.stl",
+      "bytes": 450884,
+      "sha256": "9ac48e3798c8f8d1b95983a06d4fdca97377456aeec4b52d8ff39fc83ddd7dcf"
+    },
+    {
+      "archive_member": "r4-1/meshes/p_lg_09.stl",
+      "path": "embedded_sim/r5/models/meshes/p_lg_09.stl",
+      "bytes": 307184,
+      "sha256": "17561989a6f20534e1e2edf7af7850d75552562e9399f8d33ec9c49a0b422bae"
+    },
+    {
+      "archive_member": "r4-1/meshes/p_lg_10_x.stl",
+      "path": "embedded_sim/r5/models/meshes/p_lg_10_x.stl",
+      "bytes": 199684,
+      "sha256": "216d1439dd51eb3d4106e5609cf9b98e921c3dc602564c86facaf9268d30ac60"
+    },
+    {
+      "archive_member": "r4-1/meshes/p_lg_11_x.stl",
+      "path": "embedded_sim/r5/models/meshes/p_lg_11_x.stl",
+      "bytes": 306784,
+      "sha256": "909c0ce57e1566d5ad76dbb3e0706f3e24b784bd5ff1b62a1e2ddf762294a21b"
+    },
+    {
+      "archive_member": "r4-1/meshes/p_ty_05.stl",
+      "path": "embedded_sim/r5/models/meshes/p_ty_05.stl",
+      "bytes": 153084,
+      "sha256": "8363b29f9b9302ba4081a1fcb866441b2d1d87f69ff00d3902370849344a36ef"
+    },
+    {
+      "archive_member": "r4-1/meshes/p_xp_01.stl",
+      "path": "embedded_sim/r5/models/meshes/p_xp_01.stl",
+      "bytes": 839984,
+      "sha256": "352ab2a46b52a53edf66e94cb4db52d8de0f0c84580cb8e67a4f296feb218b24"
+    },
+    {
+      "archive_member": "r4-1/meshes/xru_1008.stl",
+      "path": "embedded_sim/r5/models/meshes/xru_1008.stl",
+      "bytes": 872084,
+      "sha256": "a83507612728c5a6ea3d4820617b62c9ded1bea9d96ee33ea3f343c3f137ea45"
+    },
+    {
+      "archive_member": "r4-1/meshes/xx_01.stl",
+      "path": "embedded_sim/r5/models/meshes/xx_01.stl",
+      "bytes": 3165984,
+      "sha256": "d454fa872bc0dadb9eff95e8434091a8a6ac8afd67af32e3963d88ff6ebe740d"
+    },
+    {
+      "archive_member": "r4-1/meshes/xx_02.stl",
+      "path": "embedded_sim/r5/models/meshes/xx_02.stl",
+      "bytes": 116884,
+      "sha256": "383dedef6b72a48a12ada0ef87caa2ee828cd597e2ee9fd91b484ed4b1960e34"
+    },
+    {
+      "archive_member": "r4-1/meshes/chassis_part_1.stl",
+      "path": "embedded_sim/r5/models/meshes/chassis_part_1.stl",
+      "bytes": 3361884,
+      "sha256": "b8424a280db7723da325e67dfeed5c8326273860278dd760c13361f0aebde3bc"
+    },
+    {
+      "archive_member": "r4-1/meshes/chassis_part_2.stl",
+      "path": "embedded_sim/r5/models/meshes/chassis_part_2.stl",
+      "bytes": 3057684,
+      "sha256": "0fe53fb3ec0fc34e5f404d8b95c5cbbf9097e3aa1748b331af9963b3acd736b3"
+    },
+    {
+      "archive_member": "r4-1/meshes/chassis_part_3.stl",
+      "path": "embedded_sim/r5/models/meshes/chassis_part_3.stl",
+      "bytes": 58584,
+      "sha256": "810245289a5fcaaa9c2ce462c348b3614b0cce42405379d6a93b3240cc5db43e"
+    },
+    {
+      "archive_member": "r4-1/meshes/.mesh_recipe",
+      "path": "embedded_sim/r5/models/meshes/.mesh_recipe",
+      "bytes": 45,
+      "sha256": "ca6eb743dc4d73d100a0c430685a2602684097164538d4334a8b26fb4a7ffecd"
+    },
+    {
+      "archive_member": "r4-1/meshes/chassis_111.stl",
+      "path": "embedded_sim/r5/models/meshes/chassis_111.stl",
+      "bytes": 5472884,
+      "sha256": "f145722d21ea38c97c25e46cdcb9496f5334ffdfae6a7bcb2cd0dbbf772661a4"
+    },
+    {
+      "archive_member": "r4-1/component_mass_mapping.csv",
+      "path": "embedded_sim/r5/upstream/component_mass_mapping.csv",
+      "bytes": 2481,
+      "sha256": "b9bb348ca05bc85866c8c21d9c56622368a2d84d8f5f77eba6709d2bef123a74"
+    },
+    {
+      "archive_member": "r4-1/climb_robot_r4_1_torque10.xml",
+      "path": "embedded_sim/r5/models/climb_robot_r4_1_torque10.xml",
+      "bytes": 47436,
+      "sha256": "825633560d57dded0767fbd8278c5f6cc25b38ae7b52ffbc97b1b940e65af255"
+    },
+    {
+      "archive_member": "r4-1/climb_robot_r4_1_torque15.xml",
+      "path": "embedded_sim/r5/models/climb_robot_r4_1_torque15.xml",
+      "bytes": 47436,
+      "sha256": "372cbad54f394a9a72975e293148a270b816c7f0e8f0c691d4ad308a1982aaf2"
+    },
+    {
+      "archive_member": "r4-1/climb_robot_r4_1_torque20.xml",
+      "path": "embedded_sim/r5/models/climb_robot_r4_1_torque20.xml",
+      "bytes": 47436,
+      "sha256": "e11302b42176e7435dc8ac38ef3e0ca4d3bd15c65b4b79d1d9c44b94d43b6321"
+    },
+    {
+      "archive_member": "r4-1/source_manifest.json",
+      "path": "embedded_sim/r5/upstream/source_manifest.json",
+      "bytes": 3041,
+      "sha256": "994ee9036066834c32035f4dbd8ccfa619e8da2a830379125c7d0147e8f3a578"
+    },
+    {
+      "archive_member": "r4-1/README.md",
+      "path": "embedded_sim/r5/upstream/README.md",
+      "bytes": 4236,
+      "sha256": "0c3f8cfc91b92b87fa684e48e45f8f510e783cb1e14c8e9d7748f79aaa4c74d2"
+    }
+  ],
+  "skipped_generated_cache_files": [
+    "r4-1/__pycache__/generate_r4_1.cpython-310.pyc"
+  ],
+  "hardware_enabled": false,
+  "r4_hardware_configuration_reused": false,
+  "existing_r4_assets_and_controller_unchanged": false,
+  "compiled": false,
+  "project_programs_executed": false,
+  "tests_run": false,
+  "mujoco_loaded": false,
+  "simulation_run": false,
+  "ubuntu_wsl_called": false,
+  "source_generator_executed": false,
+  "physical_robot_accessed": false,
+  "upstream_validation_reports": "Unverified upstream README statements, not tests performed in this workspace",
+  "hardware_entry_available": true,
+  "hardware": {
+    "binary": "build/R5/r5ctl",
+    "source_core": "controllers/r4/main.cpp (family-isolated compile)",
+    "config": "runtime/R5/hardware.conf",
+    "config_template": "config_templates/r5_hardware.conf.example",
+    "socket": "/run/im6014-R5.sock",
+    "service": "im6014-r5-servo.service",
+    "calibration_status": "Old-board R5 configuration restored byte-for-byte on 2026-11-04; current board hash/assembly and new R5_1 deployment unverified",
+    "copy_R4_zero": false,
+    "torque_budget_nm": 10,
+    "gain_source": "existing support profile; not simulator PD120/2.5",
+    "startup_enabled": false,
+    "board_build_required": true,
+    "supported_gaits": [
+      "R5_1",
+      "R5_2",
+      "R5_2-1"
+    ],
+    "startup_gait": "R5_2-1 (existing default retained)"
+  },
+  "existing_r4_assets_unchanged": true,
+  "shared_core_change": "Family admission/status and sequential swing count extended for R5_1; Servo, transport, home, release/lock and revision-8 fault policy unchanged"
+}

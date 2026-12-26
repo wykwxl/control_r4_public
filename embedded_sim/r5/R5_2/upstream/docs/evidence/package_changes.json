@@ -1,0 +1,13 @@
+{
+  "trajectory_files": "verbatim",
+  "model_files": "verbatim",
+  "config_parameters": "verbatim",
+  "PD_and_backend": "verbatim",
+  "packaging_edits": [
+    "bootstrap removes repository dependency fallback",
+    "GUI exposes official R4-1 only; external R4 comparison omitted",
+    "portable Python launcher",
+    "test/fixture/report paths and documentation"
+  ],
+  "physical_or_trajectory_parameter_changes": false
+}

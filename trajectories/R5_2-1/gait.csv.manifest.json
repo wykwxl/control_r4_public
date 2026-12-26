@@ -1,0 +1,17 @@
+{
+  "version": "R5_2-1",
+  "direction": "forward",
+  "cycles": 2,
+  "model_sha256": "e11302b42176e7435dc8ac38ef3e0ca4d3bd15c65b4b79d1d9c44b94d43b6321",
+  "source_sha256": "4a2487fbd77a36b6d83c7cc36651ceae5ec18f59857bf179582b24899b0e9ae6",
+  "adapter_sha256": "8539fcbb87e849e180bfe9ebe033d2421ede830b1c0b6fd5b4d2bd1225a37792",
+  "yaw_feedback": false,
+  "csv_sha256": "9ebb683a9104e13c3c15664e76a346773f23ba0704f91c0183cc2f1d576ef0da",
+  "rows": 1701,
+  "duration_s": 17,
+  "period_s": 7,
+  "warmup_s": 3,
+  "hardware_validated": false,
+  "contact_source": "planned_not_measured",
+  "motor_gains": "existing bounded support PD; simulator 120/2.5 and 20Nm not copied"
+}

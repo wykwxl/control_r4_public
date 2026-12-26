@@ -1,0 +1,5 @@
+This package contains minimum trajectory-source snapshots from this project.
+The upstream project Apache-2.0 license is included as LICENSE.
+No MuJoCo, GLFW, Eigen, Boost, driver SDK, serial transport or third-party binary is redistributed here.
+Original source identities and extraction adaptations are recorded in SOURCE_PROVENANCE.json.
+New integration code implements offline logical interfaces and Mock tests only.

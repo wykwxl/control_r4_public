@@ -1,0 +1,19 @@
+[Unit]
+Description=IM6014 four-cup independent manual suction and pressure monitor
+After=local-fs.target systemd-udev-trigger.service
+
+[Service]
+Type=simple
+WorkingDirectory=@ROOT@
+Environment=PYTHONUNBUFFERED=1
+Environment=PYTHONDONTWRITEBYTECODE=1
+ExecStart="@PYTHON@" "@ROOT@/suction/manual.py" serve
+KillSignal=SIGTERM
+TimeoutStartSec=25
+TimeoutStopSec=20
+Restart=no
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

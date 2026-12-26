@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "attach_threshold_kpa": -20.0,
+  "attach_revoke_kpa": -20.0,
+  "attach_hold_pressure_check_enabled": false,
+  "attach_expected_seconds": 1.0,
+  "attach_stable_seconds": 0.3,
+  "attach_timeout_seconds": 3.0,
+  "release_min_seconds": 1.2,
+  "release_expected_seconds": 1.2,
+  "release_positive_pressure_allowed": true,
+  "release_hold_pressure_check_enabled": false,
+  "release_zero_tolerance_kpa": 0.5,
+  "release_revoke_tolerance_kpa": 0.5,
+  "release_stable_seconds": 0.3,
+  "release_timeout_seconds": 3.0,
+  "minimum_samples": 2,
+  "pressure_max_age_seconds": 1.2,
+  "sample_max_gap_seconds": 1.2,
+  "relay_max_age_seconds": 1.2
+}

@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "profile": "R5_BIPED_FORWARD",
+  "sample_hz": 100,
+  "home_frames": 300,
+  "half_frames": 350,
+  "default_cycles": 2,
+  "allowed_cycles": [2, 4, 8],
+  "groups": {
+    "A": {"legs": [0, 3], "cups": [4, 8]},
+    "B": {"legs": [1, 2], "cups": [12, 16]}
+  },
+  "reference_speed_limit_deg_s": 100,
+  "j1_swing_deg": 40,
+  "j1_support_deg": 3,
+  "j2_lift_deg": 35,
+  "j3_ratio": -0.9,
+  "j4_hold_home": true,
+  "motor_config": "runtime/R5/hardware.conf",
+  "suction_integration": false
+}

@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "sensor": {"model": "JC-101-RS485-P", "port": "/dev/ttyS0", "baud": 19200, "timeout_seconds": 1.0},
+  "relay": {"model": "Waveshare Modbus RTU Relay (B)", "port": "/dev/ttyS3", "baud": 9600, "slave": 1, "channels": 8, "timeout_seconds": 1.0, "expected_version": 300},
+  "sample_interval_seconds": 0.3,
+  "relay_poll_interval_seconds": 0.5,
+  "service_exit_policy": "preserve_outputs",
+  "cups": [
+    {"sensor_id": 4, "foot": "front_left", "pump_channel": 1, "vent_channel": 5, "pump_contact": "NO", "vent_contact": "NO"},
+    {"sensor_id": 8, "foot": "rear_right", "pump_channel": 2, "vent_channel": 6, "pump_contact": "NO", "vent_contact": "NO"},
+    {"sensor_id": 12, "foot": "front_right", "pump_channel": 3, "vent_channel": 7, "pump_contact": "NO", "vent_contact": "NO"},
+    {"sensor_id": 16, "foot": "rear_left", "pump_channel": 4, "vent_channel": 8, "pump_contact": "NO", "vent_contact": "NO"}
+  ]
+}

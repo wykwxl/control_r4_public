@@ -1,0 +1,38 @@
+{
+  "reused_package": "release_packages/R4_J1_40_J4_Hold_Position_V1",
+  "reused_package_zip_sha256": "e6ec73c19aa6c43d8015eaaf9f3a9f149fe7acaa14b8efad2b4925bfd6a287a0",
+  "source_runtime_dependency": false,
+  "reference_generation": "Independent exporter includes actual BackwardPlan, original StudyPlan, read_table and J4Hold, loads original model; no mj_step and no hardware",
+  "sources": {
+    "experiments/quadruped/r4/R4_J1_40_J4_Hold_Backward_V1/src/backward_plan.hpp": "4b3519131ca9f059f9a6f76b2cca812fefb7018a8306bfca4b53cc4759e7a04b",
+    "experiments/quadruped/r4/R4_J1_40_J4_Hold_Backward_V1/src/dynamics.cpp": "71c725990ffefc940f048d39fd27b729e38f68d2f1a19375f7b6cbea367bd1aa",
+    "experiments/quadruped/r4/R4_J1_40_J4_Hold_Backward_V1/src/preflight.cpp": "b1284f3b57baec32045fcc1bf8c8ab8075eba5765a239f0c7cffae05b0b83c5c",
+    "experiments/quadruped/r4/R4_J1_40_J4_Hold_Backward_V1/evidence/preflight/preflight.json": "c0708002dce299f6579a8b609c855ddf6d56c139531614b568f0fa157755fb28",
+    "experiments/quadruped/r4/R4_J1_40_J4_Hold_Backward_V1/evidence/preflight/reference_100hz_first17s.csv": "288914c224aaf2de5fc48922f934c4c65d195230dd4530d375b488f4c3835f9f",
+    "experiments/quadruped/r4/R4_J1_40_No_Self_Collision/include/study_plan.hpp": "5f7c637ed98adf08eb0fcc7472d6e2a48eb18a3d60cfd455cada7abaeaebea25",
+    "experiments/quadruped/r4/R4_J1_40_No_Self_Collision/include/angle_v18/plan.hpp": "377fc02fbbb468490947e73da9a12dc61c8366f11e12982fdf3f067c6702fae4",
+    "experiments/quadruped/r4/R4_J1_40_No_Self_Collision/tables/S3/startup_cycle.csv": "a3a4fc5e489af75dd41822e3b9e35215bed4a49ac741aac52a0527c2ce284850",
+    "experiments/quadruped/r4/R4_J1_40_No_Self_Collision/tables/S3/steady_cycle.csv": "3839ff0a77c317094387c90bd1bcb84eb3e33b821e54c5f0b5eb0ce7c5a221d7",
+    "experiments/quadruped/r4/R4_J1_40_No_Self_Collision/models/r4_no_self_collision_SIMDEV.xml": "95a1bd552ca3abbac767adb9bf4086977b307a5ec466361a9bc71396d3e09846",
+    "experiments/quadruped/r4/R4_J1_40_J4_Hold/src/j4_hold.hpp": "e6dad878ff17c854d7087e5f68e906dfdd1a28fb2af20ff373730ae43945ef0a",
+    "experiments/quadruped/r4/R4_J1_40_J4_Hold_Backward_V1/outputs/backward_8/samples_schema.json": "6ad9e16f1195f4b1259bc130f47d84013cb8afcfc529210c7ba59781c9787b22",
+    "experiments/quadruped/r4/R4_J1_40_J4_Hold_Backward_V1/analysis/comparison.json": "d4abcb5a540d1a686c840bf3c7b354b7266e27de102cb219cbd7da083dd5bb62",
+    "experiments/quadruped/r4/R4_J1_40_J4_Hold_Backward_V1/R4_J1_40_J4_HOLD_BACKWARD_V1_REPORT.md": "29eb6e9d7151a273c7951f505f05fc7916ac7b4b3871ec8d4758fb76c483a7dd"
+  },
+  "adaptations": [
+    "BackwardPlan trajectory class copied verbatim before BackwardFootTracker; ensure delegates to angle_v18::require",
+    "Existing delivery StudyPlan keeps J4 channels constant at original HOME, equivalent to original J4Hold.apply; every sample verified against original source",
+    "Original S3 CSV tables already embedded in reused frozen_tables.hpp; original timing/curves unchanged",
+    "FrozenConfig endpoint values now swing=-3 and support=40; same field names, units and validation API",
+    "integration.hpp/integration.cpp, mapping CSVs and offline preview reused unchanged"
+  ],
+  "J4_initial_target_rad": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "reference_exporter_sha256": "fb1bed0b59dd591030cb25fb8a3b3e2ec056ea8784549dc9e997f4e54e818572",
+  "source_export_CMake_sha256": "24c9d7d3d91456e3b69bfbcba8204a5be8d5fda290829de9cd3b3708df16dcf2",
+  "original_dynamics_q_ref_npz_sha256": "4921f8cc607c52836f208212655dce33dfcf7a64eb3894037a62b8d82130719a"
+}

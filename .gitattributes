@@ -1,0 +1,2 @@
+# Reference and source identities depend on the original file bytes.
+* -text whitespace=cr-at-eol

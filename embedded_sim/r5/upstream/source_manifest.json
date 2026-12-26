@@ -1,0 +1,107 @@
+{
+  "model": "r4-1",
+  "default_source_variant": "parameter/small/2-未装电源安装板",
+  "source_xml": "parameter/small/2-未装电源安装板/装配体2.xml",
+  "source_xml_sha256": "81bcec7c11a15cd34e2ff5eacf3e42b5fc678dbc7f35cd91bd27a47131a2b242",
+  "optional_full_assembly_xml": "parameter/small/1/装配体2.xml",
+  "optional_full_assembly_xml_sha256": "c6529796206f787ca082cb8e8040b59dd43aa83695b66a160dd0655ae7b62251",
+  "bom": "parameter/small/装配体2 物料明细表.XLSX",
+  "bom_sha256": "ce86e5327f007d02a6f07191d706d9011a4177ea17f966bbfc7e42b8c6fcc581",
+  "excluded_component": "P-BD-02",
+  "exclusion_reason": "BOM note: 暂时不装",
+  "geometry_authority": "STEP files; BOM envelope dimensions are informational only",
+  "known_bom_envelope_differences_mm": {
+    "P-LG-02": {
+      "bom_sorted": [
+        52.0,
+        70.0,
+        176.5
+      ],
+      "step_sorted": [
+        35.0,
+        52.0,
+        176.5
+      ]
+    },
+    "P-LG-03": {
+      "bom_sorted": [
+        52.0,
+        70.0,
+        176.5
+      ],
+      "step_sorted": [
+        35.0,
+        52.0,
+        176.5
+      ]
+    },
+    "P-LG-07": {
+      "bom_sorted": [
+        81.0,
+        81.0,
+        185.0
+      ],
+      "step_sorted": [
+        81.0,
+        81.0,
+        150.0
+      ]
+    },
+    "零件2": {
+      "bom_sorted": [
+        4.5,
+        411.7,
+        475.0
+      ],
+      "step_sorted": [
+        4.5,
+        398.043915,
+        474.989151
+      ]
+    }
+  },
+  "component_mass_kg": 13.641787999999998,
+  "base_lift_m": 0.17300000000000013,
+  "joint_frame_convention": {
+    "origin": "each joint origin is the corresponding IM6014 mesh axis-aligned bounding-box center",
+    "im6014_geometry_center_motor_local_m": [
+      -0.008649999618530274,
+      0.0,
+      0.0
+    ],
+    "rotation_axis": "every hinge rotates about its joint-frame local +Z axis",
+    "shaft_line": "IM6014 motor-local -X; sign selected for the established R4 logical joint convention",
+    "transverse_axes": "V2-R1-3 convention: J1/J3 local +X follows projected world +X; J2/J4 local +X follows projected world +Y",
+    "frame_sites": "each *_jN_frame site has the same relative pos and quat as its child joint body",
+    "j2_j3_origins": "independent motor shafts; never colocated"
+  },
+  "j2_j3_axis_origin_separation_m": {
+    "front_left": 0.08323908373174892,
+    "front_right": 0.08323908373174888,
+    "rear_left": 0.08323908373174889,
+    "rear_right": 0.08323908373174886
+  },
+  "mesh_recipe": "gmsh-binary-stl-v1:min0.8:max5.0:curvature12",
+  "delivered_mesh_converter": "Gmsh 4.13.1",
+  "mesh_triangle_counts": {
+    "111": 109456,
+    "IM6014": 94612,
+    "Mirror_P-LG-07": 9000,
+    "P-LG-01": 5242,
+    "P-LG-02": 9326,
+    "P-LG-03": 9366,
+    "P-LG-06": 10176,
+    "P-LG-07": 9016,
+    "P-LG-09": 6142,
+    "P-LG-10-x": 3992,
+    "P-LG-11-x": 6134,
+    "P-TY-05": 3060,
+    "P-XP-01": 16798,
+    "XRU 1008.step": 17440,
+    "XX-01": 63318,
+    "XX-02": 2336,
+    "零件1": 67236,
+    "零件2": 61152,
+    "零件3": 1170
+  }
+}

@@ -1,0 +1,9 @@
+phase,duration_s,front_left_j1_deg,front_left_j2_deg,front_left_j3_deg,front_left_j4_deg,front_right_j1_deg,front_right_j2_deg,front_right_j3_deg,front_right_j4_deg,rear_left_j1_deg,rear_left_j2_deg,rear_left_j3_deg,rear_left_j4_deg,rear_right_j1_deg,rear_right_j2_deg,rear_right_j3_deg,rear_right_j4_deg
+A_LIFT,2.2,3,35,-3,-35,20,0,-20,0,-20,0,20,0,-3,-35,3,35
+A_ADVANCE_AND_B_SUPPORT_PUSH,1.7,-20,35,20,-35,-3,0,3,0,3,0,-3,0,20,-35,-20,35
+A_LOWER,2.2,-20,0,20,0,-3,0,3,0,3,0,-3,0,20,0,-20,0
+A_CONTACT_HOLD,0.5,-20,0,20,0,-3,0,3,0,3,0,-3,0,20,0,-20,0
+B_LIFT,2.2,-20,0,20,0,-3,-35,3,35,3,35,-3,-35,20,0,-20,0
+B_ADVANCE_AND_A_SUPPORT_PUSH,1.7,3,0,-3,0,20,-35,-20,35,-20,35,20,-35,-3,0,3,0
+B_LOWER,2.2,3,0,-3,0,20,0,-20,0,-20,0,20,0,-3,0,3,0
+FINAL_HOLD,0.5,3,0,-3,0,20,0,-20,0,-20,0,20,0,-3,0,3,0

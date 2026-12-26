@@ -1,0 +1,20 @@
+component,quantity,r4_1_mass_each_kg,cad_export_mass_each_kg,source,note
+111,1,1.4,1.53764193627,装配体2 物料明细表.XLSX,BOM per-piece mass; inertia scaled from CAD mass properties
+IM6014,16,0.515,0.177904430251,装配体2 物料明细表.XLSX,BOM per-piece mass; inertia scaled from CAD mass properties
+Mirror_P-LG-07,2,0.096972,0.0969722469052,装配体2 物料明细表.XLSX,BOM per-piece mass; inertia scaled from CAD mass properties
+P-LG-01,4,0.03687,0.0368729701123,装配体2 物料明细表.XLSX,BOM per-piece mass; inertia scaled from CAD mass properties
+P-LG-02,2,0.08303,0.0754485931842,装配体2 物料明细表.XLSX,BOM per-piece mass; inertia scaled from CAD mass properties
+P-LG-03,2,0.08303,0.0754485927371,装配体2 物料明细表.XLSX,BOM per-piece mass; inertia scaled from CAD mass properties
+P-LG-06,4,0.05387,0.0538664087319,装配体2 物料明细表.XLSX,BOM per-piece mass; inertia scaled from CAD mass properties
+P-LG-07,2,0.096972,0.0969722196999,装配体2 物料明细表.XLSX,BOM per-piece mass; inertia scaled from CAD mass properties
+P-LG-09,4,0.03627,0.0362663374411,装配体2 物料明细表.XLSX,BOM per-piece mass; inertia scaled from CAD mass properties
+P-LG-10-x,4,0.03305,0.0330499131024,装配体2 物料明细表.XLSX,BOM per-piece mass; inertia scaled from CAD mass properties
+P-LG-11-x,4,0.04131,0.0413115828734,装配体2 物料明细表.XLSX,BOM per-piece mass; inertia scaled from CAD mass properties
+P-TY-05,8,0.01552,0.0155196636545,装配体2 物料明细表.XLSX,BOM per-piece mass; inertia scaled from CAD mass properties
+P-XP-01,4,0.10397,0.103965882922,装配体2 物料明细表.XLSX,BOM per-piece mass; inertia scaled from CAD mass properties
+XRU 1008.step,4,0.12,0.115568476567,装配体2 物料明细表.XLSX,BOM per-piece mass; inertia scaled from CAD mass properties
+XX-01,4,0.145,0.100193912657,装配体2 物料明细表.XLSX,BOM per-piece mass; inertia scaled from CAD mass properties
+XX-02,4,0.00644,0.00643726058957,装配体2 物料明细表.XLSX,BOM per-piece mass; inertia scaled from CAD mass properties
+零件1,1,0.55287,0.552869215325,装配体2 物料明细表.XLSX,BOM per-piece mass; inertia scaled from CAD mass properties
+零件2,1,0.27767,0.277671559029,装配体2 物料明细表.XLSX,BOM per-piece mass; inertia scaled from CAD mass properties
+零件3,4,0.00499,0.00499434899287,装配体2 物料明细表.XLSX,BOM per-piece mass; inertia scaled from CAD mass properties

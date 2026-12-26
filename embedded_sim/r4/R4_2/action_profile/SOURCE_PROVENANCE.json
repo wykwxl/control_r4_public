@@ -1,0 +1,21 @@
+{
+  "reused_package": "R4_J1_30_Position_V1",
+  "frozen_math_from": "R4_J1_40_No_Self_Collision and existing C++17 delivery",
+  "source_runtime_dependency": false,
+  "simulation_model_sha256": "95A1BD552CA3ABBAC767ADB9BF4086977B307A5EC466361A9BC71396D3E09846",
+  "preflight_sha256": "09514fec085a713543beda980ee42e9d07c34c4670c8440745b04638096a6c77",
+  "J4_initial_target_rad": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "trajectory_changes_only": "J1 40deg, J3 36deg, J4 original HOME-held; timing/mirrors/J2 unchanged",
+  "frozen_forward_trajectory_changed_by_teleop": false,
+  "teleop_derivation": "Differential stride derived from the admitted forward half-cycle; J2/J4 unchanged; inside-side J1/J3 stride reversed (left -100 percent, right -85 percent CAD/contact compensation); C2 stationary transition bridges mode-specific boundaries",
+  "teleop_visualization": "examples/keyboard_sim.cpp drives the bundled R4 torque20 MuJoCo model through the original uniform position PD (Kp 120, Kd 2.5, no reference-velocity term); suction welds disabled; no motor transport",
+  "backward_source_package": "../R4_J1_40_J4_Hold_Backward_Position_V1",
+  "backward_source_math": "src/frozen/backward_plan.hpp copied from the source BackwardPlan behavior: horizontal swing/support endpoint roles exchanged, lift/swing/lower timing and J2/J3/J4 behavior preserved",
+  "backward_reference_verification": "5900 source CSV frames x 16 axes reproduced with maximum q error 0 rad",
+  "backward_runtime_dependency": false
+}

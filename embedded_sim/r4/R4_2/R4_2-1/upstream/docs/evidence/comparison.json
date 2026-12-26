@@ -1,0 +1,32 @@
+{
+  "J4_accel_deg_s2": 84.72903465933588,
+  "J4_accel_reduction_percent": 49.62480465934229,
+  "speed_change_percent": 6.282532932677087,
+  "step_change_percent": 0.030619230754913573,
+  "slip_change_percent": -0.370499015861947,
+  "XY_change_percent": 1.2636276387125722,
+  "J2_RMS_change_percent": -0.7761505733801188,
+  "J4_RMS_change_percent": -0.5477330803924874,
+  "all_four_preload_fraction": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+  ],
+  "first_preload_share": 0.7934196445254525,
+  "contact_tilt_max_deg": 0.9604191477106384,
+  "min_level_lead_ms": 133.0000000005198,
+  "error_RMS_all_deg": 1.1107614003215815
+}

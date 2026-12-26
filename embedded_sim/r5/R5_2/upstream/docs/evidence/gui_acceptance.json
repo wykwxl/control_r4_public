@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "LIVE_mj_step": true,
+  "axes_16_visible": true,
+  "J4_target_actual_visible": true,
+  "CAD_and_proxy_tilt_separate": true,
+  "support_extra_zero": true,
+  "prepare_not_active_pretransfer": true,
+  "pause_resume_reset_observed": true,
+  "orbit_zoom_change_camera_only": true
+}

@@ -1,0 +1,98 @@
+{
+  "project": {
+    "name": "suction-v1",
+    "timezone": "Asia/Shanghai"
+  },
+  "sensor": {
+    "model": "JC-101-RS485-P",
+    "output_type": "PNP",
+    "port": "/dev/ttyS0",
+    "baud": 19200,
+    "slave": 4,
+    "timeout_seconds": 1.0
+  },
+  "monitor": {
+    "interval_seconds": 0.3
+  },
+  "manual_test": {
+    "pump_seconds": 2.0,
+    "valve_seconds": 2.0,
+    "cycle_vent_max_seconds": 0.0,
+    "natural_release_max_seconds": 0.0
+  },
+  "pump_loop": {
+    "cycles": 10,
+    "min_pump_seconds": 5.0,
+    "pump_max_seconds": 30.0,
+    "release_max_seconds": 30.0
+  },
+  "timing": {
+    "pump_min_drop_kpa": 1.0,
+    "pump_stable_band_kpa": 0.5,
+    "pump_stable_window_seconds": 1.5,
+    "zero_tolerance_kpa": 0.5,
+    "zero_stable_seconds": 0.6
+  },
+  "gait": {
+    "support_kpa": -20.0,
+    "support_max_seconds": 30.0,
+    "measure_max_seconds": 30.0
+  },
+  "control": {
+    "attach_kpa": -60.0,
+    "restart_kpa": -50.0,
+    "release_kpa": -2.0,
+    "attach_stable_seconds": 1.0,
+    "release_stable_seconds": 1.0,
+    "suction_timeout_seconds": 30.0,
+    "thresholds_confirmed": false
+  },
+  "relay": {
+    "model": "Waveshare Modbus RTU Relay (B)",
+    "interface": "RS485",
+    "output_type": "relay",
+    "port": "/dev/ttyS3",
+    "baud": 9600,
+    "slave": 1,
+    "firmware_version": "V3.00 (0x012C，实板读回)",
+    "power_supply_range": "DC 7-36V (外壳标注)",
+    "timeout_seconds": 1.0,
+    "channels": 8
+  },
+  "hardware_profile": "four_cup_eight_relay_manual_cycle",
+  "cups": [
+    {"cup": 1, "sensor_slave": 4, "pump_channel": 1, "pump_contact": "NO", "vent_channel": 5, "vent_contact": "NO"},
+    {"cup": 2, "sensor_slave": 8, "pump_channel": 2, "pump_contact": "NO", "vent_channel": 6, "vent_contact": "NO"},
+    {"cup": 3, "sensor_slave": 12, "pump_channel": 3, "pump_contact": "NO", "vent_channel": 7, "vent_contact": "NO"},
+    {"cup": 4, "sensor_slave": 16, "pump_channel": 4, "pump_contact": "NO", "vent_channel": 8, "vent_contact": "NO"}
+  ],
+  "logging": {
+    "runtime_commands": ["mode", "profile", "restore"]
+  },
+  "mode_profiles": {
+    "weak-hys": {
+      "kind": "hys",
+      "low_kpa": -0.3,
+      "high_kpa": -0.1,
+      "polarity": "nc",
+      "purpose": "弱负压通信和 HYS 切换测试"
+    },
+    "easy-test": {
+      "kind": "easy",
+      "threshold_kpa": -0.3,
+      "polarity": "nc",
+      "purpose": "EASY 单阈值功能测试"
+    },
+    "window-test": {
+      "kind": "window",
+      "low_kpa": -0.5,
+      "high_kpa": -0.1,
+      "polarity": "no",
+      "purpose": "窗口比较功能测试"
+    }
+  },
+  "actuators": {
+    "enabled": false,
+    "reason": "四吸盘、微雪 Modbus RTU Relay (B)；泵阀均接 COM+NO，cc/all/pump/valve/gait 手动测试可用；旧 Y1/Y2 动作命令和自动 control 仍禁用"
+  }
+}

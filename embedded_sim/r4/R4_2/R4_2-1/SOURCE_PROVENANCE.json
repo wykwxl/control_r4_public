@@ -1,0 +1,25 @@
+{
+  "archive": "R4_AntiFold_Support_V1_1_C_SIM_ONLY_20261027.zip",
+  "archive_sha256": "7fd1b8621e501a65f775516f851858143e5ce508f71420cc4c0a213776e369ca",
+  "upstream_payload_files": 30,
+  "upstream_manifest_matches": 29,
+  "source_status": "SIM_ONLY / NOT HARDWARE VALIDATED",
+  "host_model_sha256": "3f7d77810c166fedb41b00929548ec3be1ea3f4d7218b3c9ed735a91fa57fa3d",
+  "user_requested_shared_hardware_entry": true,
+  "compiled": false,
+  "tests_run": false,
+  "position_adaptation": "authoritative 100Hz table; only steady cycles repeated beyond 8",
+  "velocity_adaptation": "five-point numerical derivative, final hold dq=0",
+  "hardware_adapter_version": "R4_2-1",
+  "default_cycles": 2,
+  "cycles_range": [
+    1,
+    12
+  ],
+  "backend_revision": 5,
+  "source_file_count": 30,
+  "hardware_validated": false,
+  "ubuntu_wsl_called": false,
+  "initial_backend_revision": 4,
+  "joint_angle_limits_enabled": false
+}
